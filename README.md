@@ -5,3 +5,4 @@ This repository contains code for an interactive information web app, created fo
 Group Names: 
 Randy Xia
 Simon Di
+Patrick Phung
