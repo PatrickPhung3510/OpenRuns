@@ -4,40 +4,40 @@
     <meta charset="UTF-8">
     <meta name="author" content="Mateo Villalobos, Patrick Phung, Randy Xia, Simon Di">
     <meta name="description" content="The proposal for INFO 340 final project">
-    <title>Court finder Page Proposal</title>
+    <title>Court Finder Page Proposal</title>
     <link rel="stylesheet" href="css/proposal.css">
 </head>
 <body>
     <header>
-        <h1>Court finder App | Proposal</h1>
+        <h1>Court Finder App | Proposal</h1>
         <p>By: Mateo Villalobos, Patrick Phung, Randy Xia, Simon Di</p>
     </header>
     <section>
         <h2>Problem/Data Domain</h2>
         <p><strong>Topic of interest:</strong> Seattle recreational sports, community building, and coordinating causual drop-in or pickup games at public parks and neighborhood courts across Seattle.</p>
-        <p><strong>IT Problem:</strong>Casual athletes who want to play pickup sports at public city parks can face struggles to find people to play with and build community. Existing platforms lacks community, students, and casual players to meet new friends and organizing friendly games</p>
+        <p><strong>IT Problem:</strong> Casual athletes who want to play pickup sports at public city parks can face struggles to find people to play with and build community. Existing platforms lacks community, students, and casual players to meet new friends and organizing friendly games.</p>
             <strong>Existing Solution:</strong> Offical city platforms like the 
             <a href="https://www.seattle.gov/parks/allparks">Seattle Parks and Recreation website</a>
             helps resident find park location and facility schedules. However they are designed strictly for formal facility, not for meeting new players or organizing pickup games.
         </p>
-        <p><strong>Problem Solving:</strong>By building a city focused community web app, we can create a welcoming, social space where people can meet each other with similar athletic interest, form friendly queues where other people in the community can join the queue and meet up, and turn public parks and space as an hub for community connection.</p>
+        <p><strong>Problem Solving:</strong> By building a city focused towards the community via a web app, we can create a welcoming, social space where people can meet each other with similar athletic interests, form friendly queues in which other people in the community can join the queue and meet up, and turn public parks and space into a hub for community connection.</p>
     </section>
     <section>
         <h2>App Description</h2>
         <p><strong>Who are the target users of the app? What impacts may this app have on underrepresented groups?</strong></p>
         <p>Our app is built for Seattle residents who want to play casual pickup sports at public parks and neighborhood courts, whether that's basketball, soccer, tennis, pickleball, or volleyball. This includes college students looking to meet new people, adults who recently moved to the city and don't have a group to play with yet, and beginners who want a low-pressure way to try a new sport. Because every game takes place at free, public city facilities, the app removes the cost barrier of club fees, gym memberships, and league registration, which can make recreational sports more accessible to lower-income residents. It can also help people who feel out of place in established pickup scenes, such as newcomers to the city or less experienced players, find or create games where they feel welcome. We also plan to design with accessibility in mind, using readable text sizes, strong color contrast, and screen-reader friendly game listings that don't rely on the map alone.</p>
-        <p><strong>What will the users do with the web app? What features will we provide? Must be 2.5+ significant features, explicitly identify them and list them out [can be ordered/unordered whatever looks best]</strong></p>
+        <p><strong>What will the users do with the web app? What features will we provide?</strong></p>
         <p>Users will be able to discover pickup games happening near them, join a game's queue, and start their own games for others to join. Our main features include:</p>
         <ul>
-            <li><strong>Join a pickup game queue:</strong> users can browse open pickup games and join a game's queue to let others know they're coming. Each game shows how many players have joined and how many spots are left, and users can leave the queue if their plans change.</li>
-            <li><strong>Interactive map:</strong> users can open a map of Seattle that shows parks, courts, and active pickup games as markers. Clicking a marker shows the location's details and any games scheduled there, so users can find a court near them and navigate to it.</li>
-            <li><strong>Create a pickup game:</strong> users can post their own game by choosing a park or court, the sport, the date and time, the number of players needed, and the skill level. Once posted, the game appears on the map and in the game list so others in the community can join.</li>
-            <li><strong>Filter by sport:</strong> users can filter both the game list and the map by sport so they only see the games and courts they're interested in.</li>
+            <li><strong>Join a pickup game queue:</strong> Users can browse open pickup games and join a game's queue to let others know they're coming. Each game shows how many players have joined and how many spots are left, and users can leave the queue if their plans change.</li>
+            <li><strong>Interactive map:</strong> Users can open a map of Seattle that shows parks, courts, and active pickup games as markers. Clicking a marker shows the location's details and any games scheduled there, so users can find a court near them and navigate to it.</li>
+            <li><strong>Create a pickup game:</strong> Users can post their own game by choosing a park or court, the sport, the date and time, the number of players needed, and the skill level. Once posted, the game appears on the map and in the game list so others in the community can join.</li>
+            <li><strong>Filter by sport:</strong> Users can filter both the game list and the map by sport so they only see the games and courts they're interested in.</li>
         </ul>
         <p><strong>What kind of information will the users be viewing? Where will that come from? Mention API and include link/citation to data</strong></p>
-        <p>Users will be able to view sports information such as live game scores, upcoming schedules, team standings, and player statistics across the NFL, NBA, MLB, and MLS. Our primary data source will be <a href="https://api-sports.io">API-SPORTS</a>. We plan to retrieve this information and dynamically display it on our website. Users will also be able to filter games, save their favorite teams and players and compare statistics based on their preferences.</p>
+        <p>Users will be able to look at a map on the homescreen to interact and view any pickup game openings. For the map itself, we will be using <a href="https://openfreemap.org/">OpenFreeMap API</a> to provide the full view of Seattle. Users will be able to access different pages to view open queues in a simple list if they do not want to search the map, and can filter or join from either page. A third page will also be utilized for users to be able to create their own games for others to join.</p>
         <p><strong>How will this app help to solve our chosen problem? How is it practical and whats the impact? Dont focus on buisnessy side of things</strong></p>
-        <p>Our app helps sports fans access relevant information without distractions from advertisements or gambling promotions. Unlike many existing sports platforms, our goal is not to prioritize profit, but to provide a pure and straightforward sports tracking experience. By focusing on simplicity and accessibility, users can quickly find the information they need without navigating through unnecessary content. Finally, we aim to save users time and make following sports more enjoyable.</p>
+        <p>Our app allows people all across of Seattle to either join or create a new community with shared sports interests, including to have a way of eliminating isolation from one another. Having technology be the path and the sport itself be the connection makes sure that users can interact with both parties to get their satisfaction of playing what they love best.</p>
     </section>
 </body>
 </html>
