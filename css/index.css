@@ -51,13 +51,21 @@ button{
     padding:0;
 }
 
+.navLinks a{
+    color: #1e314a;
+    background-color: white;
+    text-decoration: none;
+    display: inline-block;
+    padding: 0.6rem 1.2rem;
+    border-radius: 50px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
 .navLinks a:hover{
     color: #1e314a;
     background-color: white;
-}
-.navLinks a{
-    color: white;
-    text-decoration: none;
+    transform: scale(1.05);
+    box-shadow: 0px 4px 0px rgba(0, 0, 0, 0.15); 
 }
 .navLinks li{
     margin: 0 0.5rem;
@@ -120,4 +128,55 @@ button{
 }
 #toggle-drop:focus~.sport-toggle{
     outline:2px solid #4b6b94;
+}
+
+/* create-game html page styling */
+.homepage-intro {
+    text-align: center;
+    padding: 2rem 1rem 1rem 2rem;
+}
+
+.homepage-intro h1 {
+    font-size: 2rem;
+    color: #345178;
+    margin-bottom: 0.5rem;
+}
+
+.homepage-intro p {
+    color: #5a739d;
+    margin-top: 0;
+}
+
+.game-form-section {
+    display: flex;
+    justify-content: center;
+    padding: 1rem 1rem 3rem 1rem;
+}
+
+.form-container {
+    background-color: white;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    width: 100%;
+}
+
+.form-container h2 {
+    font-size: 2rem;
+    color: #345178;
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.form-container form {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-container label {
+    font-weight: bold;
+    color: #345178;
+    margin-bottom: 0.4rem;
+    font-size: 1rem;
 }
