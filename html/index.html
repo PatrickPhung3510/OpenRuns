@@ -6,7 +6,7 @@
     <meta name="description" content="Find and join pickup sports games near you. Discover basketball, soccer, baseball, volleyball and more in your local community">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pickup Sports Finder</title>
-    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="../css/index.css">
 </head>
 <body>
      <header class="site-header">
@@ -33,6 +33,12 @@
         <section class="game-search">
             <h2>Search </h2>
             <form>
+            <div class="sport-dropdown">
+                <input type="checkbox" id="toggle-drop">
+                <label for="toggle-drop" class="sport-toggle">
+                    select sport
+                </label>
+          
                 <fieldset class="sport-filter">
                     <legend>Sport</legend>
                     <label>
@@ -63,7 +69,7 @@
                         <input type="checkbox" name="sport" value="Pickleball">Pickleball
                     </label>
                 </fieldset>
-
+            </div>
                 <label for="zipcode">Location</label>
                 <input type="text" id="zipcode" name="zipcode" placeholder="Enter ZIP ode" inputmode="numeric" maxlength="5">
 
@@ -71,8 +77,8 @@
                 <input type="date" id="date">
 
                 <button type="button">Search</button>
-
-            </form>
+        </form>
+            
         </section>
         <section class="game-map">
             <h2>Avaible games on the Map</h2>

@@ -1,0 +1,123 @@
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin: 0;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size:1rem;
+    line-height: 1.5;
+    color:#728db5;
+    background-color: whitesmoke;
+}
+
+h1,h2,h3{
+    margin-top: 0;
+}
+
+a{
+    color: white;
+}
+
+button{
+    font-family: inherit;
+    font-size: inherit;
+}
+
+.site-header{
+    background-color: #345178;
+    padding: 1rem;
+}
+.main-nav{
+    display:flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.homepage{
+    color:white;
+    font-size: 1.5rem;
+    font-weight:bold;
+    text-decoration: none;
+    margin-bottom:1rem;
+}
+.navLinks{
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: row;
+    justify-content: center;
+    list-style: none;
+    margin:0;
+    padding:0;
+}
+
+.navLinks a:hover{
+    color: #1e314a;
+    background-color: white;
+}
+.navLinks a{
+    color: white;
+    text-decoration: none;
+}
+.navLinks li{
+    margin: 0 0.5rem;
+}
+
+.game-search{
+    padding:1rem;
+}
+.game-search h2{
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+.game-search form{
+    display: flex;
+    flex-direction: column;
+}
+
+
+.game-search input[type="text"], .game-search input[type="date"]{
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font:inherit;
+}
+.game-search button{
+    padding: 0.75rem;
+    background-color: #1f3959;
+    color: white;
+    border:none;
+    border-radius: 5px;
+}
+.sport-dropdown{
+    position: relative;
+}
+#toggle-drop{
+    position:absolute;
+    opacity: 0;
+}
+.sport-toggle{
+    display:block;
+    padding: 0.75rem;
+    background-color: white;
+    border:1px solid #ccc;
+    border-radius: 5px;
+}
+.sport-filter{
+    display:none;
+    padding:1rem;
+    border:1px solid #ccc;
+    border-radius: 5px;
+    background-color: white;
+}
+.sport-filter label{
+    display: block;
+    margin-bottom: 0.5rem;
+}
+#toggle-drop:checked ~ .sport-filter{
+    display:block;
+}
+#toggle-drop:focus~.sport-toggle{
+    outline:2px solid #4b6b94;
+}
