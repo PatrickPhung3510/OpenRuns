@@ -1,57 +1,64 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <meta charset="utf-8">
-  <title>Create a Game - Pickup Sports Finder</title> 
-  <link rel="stylesheet" href="../css/index.css"> 
+    <meta charset="UTF-8">
+    <meta name="author" content="Mateo Villalobos, Patrick Phung, Randy Xia, Simon Di">
+    <meta name="description" content="Find and join pickup sports games near you. Discover basketball, soccer, baseball, volleyball and more in your local community">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  	<title>Create a Game - Pickup Sports Finder</title> 
+    <link rel="stylesheet" href="../css/index.css"> 
+	<link rel="stylesheet" href="../css/nav.css">
 </head>
 <body>
-  <header class="site-header">
-     <nav class="main-nav" aria-label="main navigation">
-        <a href="index.html" class="homepage" aria-current="page">Home</a>
-        <ul class="navLinks">
-            <li>
-                <a href="my-games.html">My Games</a>
-            </li>
-            <li>
-                <a href="create-game.html">Create a Game</a>
-            </li>
-            <li>
-                <a href="profile.html">Find Games</a>
-            </li>
-        </ul>
-      </nav>
-  </header>
-  <main>
-    <section class="homepage-intro">
-      <p>Find your next pickup game</p>
-      <p>Discover local pickup sport games, meet new players, and engage in your local community</p>
-    </section>
-     <section class="game-search">
-      <div class="form-container">
-        <h2>Game Details</h2>
-        <form action="my-games.html" method="get">
-          <label for="sport-select">Sport</label>
-          <select name="sport" id="sport-select">
-            <option value="" disabled selected>Select a sport</option>
-            <option value="baseball">Baseball</option>
-            <option value="basketball">Basketball</option>
-            <option value="volleyball">Volleyball</option>
-            <option value="soccer">Soccer</option>
-            <option value="tennis">Tennis</option>
-            <option value="pickleball">Pickleball</option>
-          </select>
-
-          <label for="location">Location</label>
-          <input type="text" name="location" id="location">
-          <label for="game-date">Date</label>
-          <input type="date" id="game-date" name="date" required>
-          <label for="max-players">Max Players</label>
-          <input type="number" id="max-players" name="maxPlayers" min="2" max="30" placeholder="e.g. 10" required>
-          <button type="submit">Publish Game</button>
-        </form>
-      </div>
-     </section>
-  </main>
+  	<header class="site-header">
+        <nav class="main-nav" aria-label="main naviagation">
+            <a href="index.html" class="homepage" aria-current="page">Create a Game</a>
+            <ul class="navLinks">
+                <li>
+                    <a href="my-games.html">My Games</a>
+                </li>
+                <li>
+                    <a href="create-game.html">Create a Game</a>
+                </li>
+                <li>
+                    <a href="queue.html">Find Games</a>
+                </li>
+				<li>
+					<a href="profile.html">My Profile</a>
+				</li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+      <section class="homepage-intro">
+        <p>Find your next pickup game</p>
+        <p>Discover local pickup sport games, meet new players, and engage in your local community</p>
+      </section>
+        <section class="game-search">
+          <div class="form-container">
+              <h2>Game Details</h2>
+              <form action="my-games.html" method="get">
+                  <label for="sport-select">Sport</label>
+                  <select name="sport" id="sport-select">
+                      <option value="" disabled selected>Select a sport</option>
+                      <option value="baseball">Baseball</option>
+                      <option value="basketball">Basketball</option>
+                      <option value="volleyball">Volleyball</option>
+                      <option value="soccer">Soccer</option>
+                      <option value="tennis">Tennis</option>
+                      <option value="pickleball">Pickleball</option>
+                  </select>
+                
+                  <label for="location">Location</label>
+                  <input type="text" name="location" id="location">
+                  <label for="game-date">Date</label>
+                  <input type="date" id="game-date" name="date" required>
+                  <label for="max-players">Max Players</label>
+                  <input type="number" id="max-players" name="maxPlayers" min="2" max="30" placeholder="e.g. 10" required>
+                  <button type="submit">Publish Game</button>
+              </form>
+          </div>
+        </section>
+    </main>
 </body>
 </html>
