@@ -176,6 +176,70 @@ button{
     margin: 0;
 }
 
+.available-games{
+    padding:1rem;
+}
+
+.available-games h2{
+    font-size: 1.5rem;
+    color: #345178;
+    margin-bottom: 1rem;
+}
+
+.game-card{
+    background-color: white;
+    padding: 0.75rem;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+}
+
+.game-card h3{
+    color: #345178;
+    font-size: 1.25rem;
+    margin-top: 1rem;
+}
+.game-card p{
+    margin:0.5rem 0;
+}
+
+.game-card a{
+    display: inline-block;
+    color: white;
+    background-color: #345178;
+    text-decoration: none;
+    padding: 0.75rem 1rem;
+    margin-top: 1rem;
+    border-radius: 5px;
+}
+
+.game-card a:hover{
+    background-color:#1f3959;
+}
+
+.game-content{
+    display: flex;
+    flex-direction: column;
+}
+
+.game-list{
+    display: flex;
+    flex-direction: column;
+}
+
+.map-placeholder{
+    width:100%;
+}
+.map-placeholder img{
+    display:block;
+    width:100%;
+    height:auto;
+    border-radius: #ccc;
+}
+ .game-map{
+    padding:1rem;
+ }
+
 @media (min-width: 768px) {
     .steps {
         flex-direction: row;
@@ -183,5 +247,19 @@ button{
 
     .step {
         flex: 1;
+    }
+
+    .game-content{
+        flex-direction: row-reverse;
+    }
+
+    .available-games{
+        flex:1;
+        min-width:0;
+    }
+
+    .game-map{
+        flex:2;
+        min-width:0;
     }
 }

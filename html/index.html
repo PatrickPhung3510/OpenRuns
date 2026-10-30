@@ -96,18 +96,20 @@
                 <input type="date" id="date">
 
                 <button type="button">Search</button>
-        </form>
-            
+        </form>   
         </section>
-        <section class="game-map">
+<div class="game-content">
+         <section class="game-map">
             <h2>Available games on the Map</h2>
             <div class="map-placeholder">
-            <p>Interactive map coming soon</p>
+            <img src="../img/map.png" alt="map placeholder with map of great seattle area">
             </div>
         </section>
+        
         <section class="available-games">
             <h2>Avaible Games</h2>
             <div class="game-list">
+
                 <article class="game-card">
                     <h3>Basketball at UW IMA</h3>
                     <p>Sport: Basketball</p>
@@ -121,9 +123,38 @@
                         <button type="submit">Details</button>
                     </form>
                 </article>
+
+                <article class="game-card">
+                    <h3>Baseball at Green Lake</h3>
+                    <p>Sport: Baseball</p>
+                    <p>Location: Green Lake, Seattle</p>
+                    <p>Date: Monday, November 9th</p>
+                    <p>Players: 12/18</p>
+                    <p>Status: Open</p>
+
+                    <form action="queue.html" method="get">
+                        <input type="hidden" name="game" value="demo-button">
+                        <button type="submit">Details</button>
+                    </form>
+                </article>
+
+                <article class="game-card">
+                    <h3>Soccer at Microsoft, Redmond</h3>
+                    <p>Sport: Soccer</p>
+                    <p>Location: Microsoft campus, Redmond</p>
+                    <p>Date: Tuesday, November 10th</p>
+                    <p>Players: 14/14</p>
+                    <p>Status: Full</p>
+
+                    <form action="queue.html" method="get">
+                        <input type="hidden" name="game" value="demo-button">
+                        <button type="submit">Details</button>
+                    </form>
+                </article>
             </div>
         </section>
-        
+        </div>
+       
     </main>
     <footer class="site-footer">
         <p>&copy; 2026 Pickup Sports Finder &middot; Mateo Villalobos, Patrick Phung, Randy Xia, Simon Di</p>
