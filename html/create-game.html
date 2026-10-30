@@ -30,10 +30,6 @@
         </nav>
     </header>
     <main>
-      <section class="homepage-intro">
-        <p>Find your next pickup game</p>
-        <p>Discover local pickup sport games, meet new players, and engage in your local community</p>
-      </section>
         <section class="game-search">
           <div class="form-container">
               <h2>Game Details</h2>
@@ -49,6 +45,16 @@
                       <option value="pickleball">Pickleball</option>
                   </select>
                 
+                  <label for="skill-level">Skill Level</label>
+                  <select name="skillLevel" id="skill-level">
+                      <option value="" disabled selected>Select a skill level
+                      </option>
+                      <option value="all">All levels Welcome</option>
+                      <option value="beginner">Beginner</option>
+                      <option value="intermediate">Intermediate</option>
+                      <option value="advanced">Advanced</option>
+                  </select>
+
                   <label for="location">Location</label>
                   <input type="text" name="location" id="location">
                   <label for="game-date">Date</label>
