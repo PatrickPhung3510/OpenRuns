@@ -240,6 +240,18 @@ button{
     padding:1rem;
  }
 
+ .my-games{
+    padding:1rem;
+ }
+ .my-games-list{
+    display:flex;
+    flex-direction:column;
+ }
+
+ .my-games-list .game-card{
+    padding: 1rem;
+ }
+
 @media (min-width: 768px) {
     .steps {
         flex-direction: row;
