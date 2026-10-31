@@ -54,9 +54,12 @@
         <section class="game-search">
             <h2>Search </h2>
             <form>
+                <div class="search-fields">
+                <div class="search-field">
+                    <label class="search-label">Sports</label>
             <div class="sport-dropdown">
                 <input type="checkbox" id="toggle-drop">
-                <label for="toggle-drop" class="sport-toggle">Select a sport</label>
+                <label for="toggle-drop" class="sport-toggle">Select Sports</label>
           
                 <fieldset class="sport-filter">
                     <legend>Sport</legend>
@@ -89,12 +92,17 @@
                     </label>
                 </fieldset>
             </div>
+            </div>
+            <div class="search-field">
                 <label for="zipcode">Location</label>
                 <input type="text" id="zipcode" name="zipcode" placeholder="Enter ZIP code" inputmode="numeric" maxlength="5">
+            </div>
 
+            <div class="search-field">
                 <label for="date">Date</label>
                 <input type="date" id="date">
-
+            </div>
+            </div>
                 <button type="button">Search</button>
         </form>   
         </section>
