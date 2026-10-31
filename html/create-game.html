@@ -55,8 +55,19 @@
                       <option value="advanced">Advanced</option>
                   </select>
 
+                  <div class="location-row">
+                    <div class="location-field">
                   <label for="location">Location</label>
-                  <input type="text" name="location" id="location">
+                  <input type="text" name="location" id="location" placeholder="Enter Location">
+                </div>
+                <div class="zipcode-field">
+                    <label for="zipcode">ZIP Code</label>
+                    <input type="text" name="zipcode" id="zipcode" placeholder="e.g. 98195" inputmode="numeric" maxlength="5">
+                </div>
+                </div>
+
+                </div>
+
                   <label for="game-date">Date</label>
                   <input type="date" id="game-date" name="date" required>
                   <label for="max-players">Max Players</label>
