@@ -1,3 +1,4 @@
+/* Global or is in all pages */
 *{
     box-sizing:border-box;
 }
@@ -24,6 +25,18 @@ button{
     font-size: inherit;
 }
 
+footer {
+    text-align: center;
+    padding: 1.5rem 1rem;
+    color: #728db5;
+    font-size: 0.9rem;
+    margin-top: 0.25rem;
+}
+
+footer p {
+    margin: 0.25rem 0;
+}
+/* Home page */
 .homepage-intro {
     font-size: 1.25rem;
     font-weight: bold;
@@ -136,6 +149,97 @@ button{
     color: #345178;
     margin-bottom: 0.4rem;
     font-size: 1rem;
+}
+
+/* Profile section */
+.profile-header {
+    text-align: center;
+    padding: 2rem 1rem 1rem 2rem;
+}
+
+.profile-header h1 {
+    font-size: 2rem;
+    color: #345178;
+    margin-bottom: 0;
+}
+
+.profile-header p {
+    color: #5a739d;
+    margin-top: 0.25rem;
+}
+
+.profile-card {
+    background-color: white;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto 1.5rem auto;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.profile-picture {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 0 0 3px black;
+    flex-shrink: 0;
+}
+
+.profile-info h2 {
+    color: #345178;
+    margin-top: 0;
+    margin-bottom: 0.25rem;
+}
+
+.user-email {
+    color: #5a739d;
+    margin-top: 0.25rem;
+    margin-bottom: 0.5rem;
+}
+
+.user-bio {
+    color: #5a739d;
+    margin: 0;
+}
+
+.profile-preferences {
+    background-color: white;
+    padding: 1.5rem 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.00);
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.profile-preferences h3 {
+    color: #345178;
+    margin-top: 0;
+    margin-bottom: 0.75rem;
+    text-align: center;
+}
+
+.sports-tag {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    justify-content: flex-start;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.sports-tag li {
+    background-color: #345178;
+    color: white;
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    font: 0.9rem;
 }
 
 /* How It Works section */
