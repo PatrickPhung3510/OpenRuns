@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Games - Pickup Sports Finder</title> 
+    <link rel="stylesheet" href="../css/index.css"> 
+	<link rel="stylesheet" href="../css/nav.css">
+</head>
+<body>
+  	<header class="site-header">
+        <nav class="main-nav" aria-label="main naviagation">
+            <a href="index.html" class="homepage" aria-current="page">App Name Placeholder</a>
+            <ul class="navLinks">
+                <li>
+                    <a href="index.html">Find Games</a>
+                </li>
+                <li>
+                    <a href="my-games.html">My Games</a>
+                </li>
+                <li>
+                    <a href="create-game.html">Create a Game</a>
+                </li>
+				<li>
+					<a href="profile.html">My Profile</a>
+				</li>
+            </ul>
+        </nav>
+    </header>
+  	<section class="my-games">
+            <h2>My Upcoming Games</h2>
+            <div class="my-game-list">
+
+                <article class="game-card">
+                    <h3>Basketball at UW IMA</h3>
+                    <p>Sport: Basketball</p>
+                    <p>Location: UW IMA, Seattle 98195</p>
+                    <p>Date: Sunday, November 8th 15:00</p>
+                    <p>Players: 8/10</p>
+                    <p>Status: Open</p>
+
+                    <form action="queue.html" method="get">
+                        <input type="hidden" name="game" value="demo-button">
+                        <button type="submit">Details</button>
+                    </form>
+                </article>
+
+                <article class="game-card">
+                    <h3>Baseball at Green Lake</h3>
+                    <p>Sport: Baseball</p>
+                    <p>Location: Green Lake, Seattle</p>
+                    <p>Date: Monday, November 9th 9:00</p>
+                    <p>Players: 12/18</p>
+                    <p>Status: Open</p>
+
+                    <form action="queue.html" method="get">
+                        <input type="hidden" name="game" value="demo-button">
+                        <button type="submit">Details</button>
+                    </form>
+                </article>
+
+                <article class="game-card">
+                    <h3>Soccer at Microsoft, Redmond</h3>
+                    <p>Sport: Soccer</p>
+                    <p>Location: Microsoft campus, Redmond</p>
+                    <p>Date: Tuesday, November 10th 16:00</p>
+                    <p>Players: 14/14</p>
+                    <p>Status: Full</p>
+
+                    <form action="queue.html" method="get">
+                        <input type="hidden" name="game" value="demo-button">
+                        <button type="submit">Details</button>
+                    </form>
+                </article>
+            </div>
+            <h2>Expired Games</h2>
+            <div class="my-game-list">
+
+                <article class="game-card">
+                    <h3>Basketball at UW IMA</h3>
+                    <p>Sport: Basketball</p>
+                    <p>Location: UW IMA, Seattle 98195</p>
+                    <p>Date: Monday, October 26th</p>
+                    <p>Players: 10/10</p>
+                    <p>Status: Closed</p>
+
+                    <form action="queue.html" method="get">
+                        <input type="hidden" name="game" value="demo-button">
+                        <button type="submit">Details</button>
+                    </form>
+                </article>
+            </div>
+        </section>
+    <footer>
+        <p>&copy; 2026 Pickup Sports Finder &middot; Mateo Villalobos, Patrick Phung, Randy Xia, Simon Di</p>
+        <p>INFO 340 &middot; University of Washington</p>
+    </footer>
+</body>
+</html>
