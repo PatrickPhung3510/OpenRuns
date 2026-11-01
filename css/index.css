@@ -527,7 +527,18 @@ footer p {
     background-color: #1f3959;
  }
 
- 
+ .success-message{
+    background-color: #e6f4ea;
+    color: #276749;
+    border:1px solid #a3d9b1;
+    border-radius:8px;
+    padding:1rem;
+    margin-bottom:1.5rem;
+ }
+ .success-message p{
+    margin:0;
+    font-weight:bold;
+ }
 
 @media (min-width: 768px) {
     .steps {
