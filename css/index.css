@@ -10,7 +10,12 @@ body{
     font-size: 1rem;
     line-height: 1.5;
     color: #728db5;
-    background-color: whitesmoke;
+    background-image: url("../img/paper.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    min-height: 100vh;
 }
 
 h1, h2, h3 {
