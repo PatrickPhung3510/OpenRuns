@@ -1,16 +1,18 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="author" content="Mateo Villalobos, Patrick Phung, Randy Xia, Simon Di">
+    <meta name="description" content="Log in or create an account to join pickup sports games near you.">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Queue - Pickup Sports Finder</title> 
-    <link rel="stylesheet" href="../css/index.css"> 
-	<link rel="stylesheet" href="../css/nav.css">
+    <title>Log In - Pickup Sports Finder</title>
+    <link rel="stylesheet" href="../css/index.css">
+    <link rel="stylesheet" href="../css/nav.css">
 </head>
 <body>
-  	<header class="site-header">
-        <nav class="main-nav" aria-label="main naviagation">
-            <a href="index.html" class="homepage" aria-current="page">App Name Placeholder</a>
+    <header class="site-header">
+        <nav class="main-nav" aria-label="main navigation">
+            <a href="index.html" class="homepage">App Name Placeholder</a>
             <ul class="navLinks">
                 <li>
                     <a href="index.html">Find Games</a>
@@ -21,18 +23,55 @@
                 <li>
                     <a href="create-game.html">Create a Game</a>
                 </li>
-				<li>
-					<a href="profile.html">My Profile</a>
-				</li>
+                <li>
+                    <a href="profile.html">My Profile</a>
+                </li>
             </ul>
         </nav>
     </header>
-  	<section>
-    	<p>It is a <strong>gorgeous</strong> day outside!</p>
-    	<p>But programming is still lots of fun.</p>
-    	<p><a href="https://ischool.uw.edu">iSchool homepage</a></p>
-  	</section>
-    <footer>
+
+    <main>
+        <section class="homepage-intro">
+            <h1>Welcome!</h1>
+            <p>Log in to join games, or create an account to get started.</p>
+        </section>
+
+        <div class="auth-content">
+            <section class="form-container auth-card">
+                <h2>Log In</h2>
+                <form action="profile.html" method="get">
+                    <label for="login-email">Email</label>
+                    <input type="email" id="login-email" name="email" placeholder="e.g. johndoe@uw.edu" required>
+
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" name="password" placeholder="Enter your password" required>
+
+                    <button type="submit">Log In</button>
+                </form>
+            </section>
+
+            <section class="form-container auth-card">
+                <h2>Sign Up</h2>
+                <form action="profile.html" method="get">
+                    <label for="signup-name">Full Name</label>
+                    <input type="text" id="signup-name" name="name" placeholder="e.g. John Doe" required>
+
+                    <label for="signup-email">Email</label>
+                    <input type="email" id="signup-email" name="email" placeholder="e.g. johndoe@uw.edu" required>
+
+                    <label for="signup-password">Password</label>
+                    <input type="password" id="signup-password" name="password" placeholder="At least 8 characters" minlength="8" required>
+
+                    <label for="signup-zip">ZIP Code</label>
+                    <input type="text" id="signup-zip" name="zipcode" placeholder="e.g. 98195" inputmode="numeric" maxlength="5">
+
+                    <button type="submit">Create Account</button>
+                </form>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer">
         <p>&copy; 2026 Pickup Sports Finder &middot; Mateo Villalobos, Patrick Phung, Randy Xia, Simon Di</p>
         <p>INFO 340 &middot; University of Washington</p>
     </footer>
