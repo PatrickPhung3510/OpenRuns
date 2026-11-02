@@ -1,26 +1,27 @@
-/* Global or is in all pages */
-*{
-    box-sizing:border-box;
+/* Global */
+* {
+    box-sizing: border-box;
 }
 
+/* Default styling */
 body{
     margin: 0;
     font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-    font-size:1rem;
+    font-size: 1rem;
     line-height: 1.5;
-    color:#728db5;
+    color: #728db5;
     background-color: whitesmoke;
 }
 
-h1,h2,h3{
+h1, h2, h3 {
     margin-top: 0;
 }
 
-a{
+a {
     color: white;
 }
 
-button{
+button {
     font-family: inherit;
     font-size: inherit;
 }
@@ -36,68 +37,99 @@ footer {
 footer p {
     margin: 0.25rem 0;
 }
+
 /* Home page */
 .homepage-intro {
     font-size: 1.25rem;
     font-weight: bold;
 }
 
-.game-search{
+.game-search {
     padding:1rem;
 }
-.game-search h2{
+
+.game-search h2 {
     font-size: 1.5rem;
+    color: #345178;
     margin-bottom: 1rem;
 }
-.game-search form{
+
+.game-search > form {
     display: flex;
     flex-direction: column;
+    background-color: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
 
-.game-search input[type="text"], .game-search input[type="date"]{
+.game-search input[type="text"], .game-search input[type="date"] {
     width: 100%;
     padding: 0.75rem;
     border: 1px solid #ccc;
     border-radius: 5px;
-    font:inherit;
+    font: inherit;
 }
-.game-search button{
-    padding:0.5rem 1rem;
-    background-color: #1f3959;
+.game-search button {
+    padding: 0.75rem 2rem;
+    background-color: #345178;
     color: white;
-    border:none;
+    border: none;
     border-radius: 5px;
-    margin-top: 1rem;
+    margin-top: 1.25rem;
+    cursor: pointer;
 }
-.sport-dropdown{
+
+.game-search button:hover {
+    background-color: #1f3959;
+}
+.sport-dropdown {
     position: relative;
 }
-#toggle-drop{
-    position:absolute;
+#toggle-drop {
+    position: absolute;
     opacity: 0;
 }
-.sport-toggle{
-    display:flex;
+.sport-toggle {
+    display: flex;
     align-items: center;
-    cursor:pointer;
+    justify-content: space-between;
+    cursor: pointer;
 }
-.sport-filter{
-    display:none;
-    padding:1rem;
-    border:1px solid #ccc;
-    border-radius: 5px;
+.sport-toggle::after {
+    content: "\25BE";
+    margin-left: 0.5rem;
+}
+.sport-filter {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    z-index: 10;
+    margin: 0.25rem 0 0 0;
+    padding: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 8px;
     background-color: white;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
-.sport-filter label{
+.sport-filter legend {
+    color: #345178;
+    font-weight: bold;
+    padding: 0 0.25rem;
+}
+.sport-filter label {
     display: block;
     margin-bottom: 0.5rem;
+    cursor: pointer;
 }
-#toggle-drop:checked ~ .sport-filter{
-    display:block;
+#toggle-drop:checked ~ .sport-filter {
+    display: block;
 }
-#toggle-drop:focus~.sport-toggle{
-    outline:2px solid #4b6b94;
+#toggle-drop:focus ~ .sport-toggle {
+    outline: 2px solid #4b6b94;
 }
 
 /* create-game html page styling */
@@ -402,9 +434,15 @@ footer p {
  .search-field{
     flex:1;
     min-width:0;
-    margin-bottom:0.5rem;
     display:block;
-    margin-bottom: 0.25rem;
+    margin-bottom: 1rem;
+ }
+
+ .search-field > label, .search-field > .search-label{
+    display:block;
+    font-weight: bold;
+    color:#345178;
+    margin-bottom: 0.35rem;
  }
 
 
@@ -587,9 +625,14 @@ footer p {
     }
     .search-field{
         margin-right: 1rem;
+        margin-bottom: 0;
     }
     .search-field:last-child{
         margin-right:0;
+    }
+    .game-search > form button{
+        align-self: flex-end;
+        min-width: 160px;
     }
     .details-content{
         flex-direction: row;
