@@ -513,7 +513,7 @@ footer p {
     background-color: white;
     padding:1.5rem;
     border-radius: 12px;
-    box-shadow: 0 4px 12px rbga(0,0,0,.08);
+    box-shadow: 0 4px 12px rgba(0,0,0,.08);
     margin-bottom:1rem;
  }
  .details-card h2{
@@ -530,11 +530,6 @@ footer p {
     margin: .5rem 0;
  }
 
- .player-list{
-    display: flex;
-    flex-wrap: wrap;
-    margin-bottom:1.5rem;
- }
  .player-list{
     display: flex;
     flex-wrap: wrap;
@@ -603,6 +598,30 @@ footer p {
 }
 
 
+/* Login & Sign Up page */
+.auth-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 1rem 1rem 3rem 1rem;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.auth-card button {
+    padding: 0.75rem;
+    background-color: #1f3959;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 0.5rem;
+}
+
+.auth-card button:hover {
+    background-color: #345178;
+}
+
 @media (min-width: 768px) {
     .steps {
         flex-direction: row;
@@ -650,30 +669,6 @@ footer p {
     .details-content .details-card:last-child{
         margin-right:0;
     }
-}
-
-/* Login & Sign Up page */
-.auth-content {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-    padding: 1rem 1rem 3rem 1rem;
-    max-width: 900px;
-    margin: 0 auto;
-}
-
-.auth-card button {
-    padding: 0.75rem;
-    background-color: #1f3959;
-    color: white;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    margin-top: 0.5rem;
-}
-
-.auth-card button:hover {
-    background-color: #345178;
 }
 
 @media (min-width: 768px) {
