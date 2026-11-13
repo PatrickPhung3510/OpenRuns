@@ -301,6 +301,52 @@ footer p {
     list-style: none;
 }
 
+/* Recent Games section */
+.recent-games {
+    background-color: white;
+    padding: 1.5rem 2rem;
+    border-radius: 12px;
+    max-width: 600px;
+    width: 100%;
+    margin: 1.5rem auto;
+}
+
+.recent-games > h3 {
+    color: #345178;
+    text-align: center;
+}
+
+.recent-games article {
+    border-left: 4px solid #345178;
+    padding-left: 1rem;
+    margin-bottom: 1rem;
+}
+
+.recent-games article:last-child {
+    margin-bottom: 0;
+}
+
+.recent-games article h4 {
+    margin: 0 0 0.25rem 0;
+    color: #1e314a;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.recent-games time {
+    font-style: italic;
+    font-weight: bold;
+}
+
+.recent-games p a {
+    color: #345178;
+    text-decoration: underline dotted;
+}
+
+.recent-games p a:hover {
+    text-decoration: underline solid;
+}
+
 /* How It Works section */
 .how-it-works {
     padding: 1rem;
