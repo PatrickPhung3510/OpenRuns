@@ -4,6 +4,10 @@ import HomePage  from "./pages/homepage.jsx";
 export default function App() {
     return (
         <BrowserRouter>
+        <div className="site-title">
+            <h1>Openruns</h1>
+            <p>Pickup Sports Finder</p>
+        </div>
         <Navbar />
         <Routes>
             <Route path="/" element={<HomePage />} />
