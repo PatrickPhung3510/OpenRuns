@@ -1,4 +1,6 @@
 import { Link, NavLink } from 'react-router';
+import './NavBar.css';
+
 export default function Navbar() {
     return(
     <header className="site-header">
