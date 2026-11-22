@@ -1,0 +1,116 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #728db5;
+  background-image: url("/img/paper.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+h1, h2, h3 { margin-top: 0; }
+a { color: white; }
+button { font-family: inherit; font-size: inherit; }
+
+footer {
+  text-align: center;
+  padding: 1.5rem 1rem;
+  color: #728db5;
+  font-size: 0.9rem;
+  margin-top: 0.25rem;
+}
+footer p { margin: 0.25rem 0; }
+
+/* Shared: page intro (home, create-game, login) */
+.homepage-intro {
+  font-size: 1.25rem;
+  font-weight: bold;
+  text-align: center;
+  padding: 2rem 1rem 1rem 2rem;
+}
+.homepage-intro h1 { font-size: 2rem; color: #345178; margin-bottom: 0.5rem; }
+.homepage-intro p { color: #5a739d; margin-top: 0; }
+
+/* Shared: forms (create-game, login) */
+.form-container {
+  background-color: white;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  width: 100%;
+}
+.form-container h2 {
+  font-size: 2rem;
+  color: #345178;
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+.form-container form { display: flex; flex-direction: column; }
+.form-container label {
+  font-weight: bold;
+  color: #345178;
+  margin-bottom: 0.4rem;
+  font-size: 1rem;
+}
+.form-container textarea,
+.form-container input,
+.form-container select {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font: inherit;
+  margin-bottom: 1rem;
+  color: #838b96;
+}
+
+/* Shared: game card (home, my-games) */
+.game-card {
+  position: relative;
+  background-color: white;
+  padding: 0.75rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+.game-card h3 { color: #345178; font-size: 1.25rem; margin-top: 1rem; }
+.game-card p { margin: 0.5rem 0; }
+.game-card button {
+  display: inline-block;
+  color: white;
+  background-color: #345178;
+  text-decoration: none;
+  padding: 0.75rem 1rem;
+  margin-top: 1rem;
+  border-radius: 5px;
+}
+.game-card button:hover { background-color: #1f3959; }
+
+.status-tag {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 50px;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+.status-closed, .status-full { background-color: #fce8e6; color: #b3261e; }
+.status-open { background-color: #e6f4ea; color: #276749; }
+
+.success-message {
+  background-color: #e6f4ea;
+  color: #276749;
+  border: 1px solid #a3d9b1;
+  border-radius: 8px;
+  padding: 1rem;
+  margin-bottom: 1.5rem;
+}
+.success-message p { margin: 0; font-weight: bold; }

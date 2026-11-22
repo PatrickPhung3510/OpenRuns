@@ -1,0 +1,23 @@
+.auth-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1rem 1rem 3rem 1rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.auth-card button {
+  padding: 0.75rem;
+  background-color: #1f3959;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-top: 0.5rem;
+}
+.auth-card button:hover { background-color: #345178; }
+
+@media (min-width: 768px) {
+  .auth-content { flex-direction: row; align-items: flex-start; }
+  .auth-card { flex: 1; }
+}

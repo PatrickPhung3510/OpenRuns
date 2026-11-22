@@ -1,9 +1,9 @@
-import { NavLink } from 'react-router-dom';
+import { Link, NavLink } from 'react-router';
 export default function Navbar() {
     return(
     <header className="site-header">
         <nav className="main-nav" aria-label="main naviagation?">
-            <NavLink to="/" className="homepage">Openruns</NavLink>
+            <Link to="/" className="homepage">Openruns</Link>
             <ul className="navLinks">
                 <li>
                     <NavLink to="/" end>Find Games</NavLink>

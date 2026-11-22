@@ -1,0 +1,48 @@
+.game-details { padding: 1rem; }
+.back-link { display: inline-block; color: #345178; text-decoration: none; margin-bottom: 1rem; }
+.back-link:hover { text-decoration: underline; }
+
+.details-intro { margin-bottom: 1.5rem; }
+.details-intro h1 { color: #345178; font-size: 2rem; margin-bottom: 0.5rem; }
+.details-p { color: #728db5; margin: 0; }
+
+.details-content { display: flex; flex-direction: column; }
+.details-card {
+  background-color: white;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  margin-bottom: 1rem;
+}
+.details-card h2 { color: #345178; font-size: 1.5rem; margin-bottom: 1rem; }
+.details-card h3 { color: #345178; font-size: 1.1rem; margin-bottom: 0.75rem; }
+.details-card p { margin: 0.5rem 0; }
+
+.player-list { display: flex; flex-wrap: wrap; margin-bottom: 1.5rem; }
+.player-list img {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  margin-right: 0.75rem;
+  margin-bottom: 0.75rem;
+  border: 2px solid #ccc;
+}
+.view-players { display: block; color: #345178; text-decoration: none; margin-bottom: 1rem; }
+.view-players:hover { text-decoration: underline; }
+
+.join-button {
+  display: inline-block;
+  background-color: #345178;
+  color: white;
+  padding: 0.75rem 1rem;
+  border-radius: 5px;
+  text-decoration: none;
+  text-align: center;
+}
+.join-button:hover { background-color: #1f3959; }
+
+@media (min-width: 768px) {
+  .details-content { flex-direction: row; }
+  .details-content .details-card { flex: 1; min-width: 0; margin-right: 1rem; }
+  .details-content .details-card:last-child { margin-right: 0; }
+}

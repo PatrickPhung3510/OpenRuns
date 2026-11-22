@@ -1,6 +1,9 @@
-import {BrowserRouter, Routes, Route} from 'react-router-dom';
+import {BrowserRouter, Routes, Route} from 'react-router';
 import Navbar from "./components/Navbar.jsx";
-import HomePage  from "./pages/homepage.jsx";
+import Footer from './components/Footer.jsx';
+import HomePage  from "./pages/HomePage.jsx";
+import LoginPage from './pages/LoginPage.jsx';
+import CreateGamePage from './pages/CreateGamePage.jsx';
 export default function App() {
     return (
         <BrowserRouter>
@@ -12,10 +15,11 @@ export default function App() {
         <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/my-games" element={<h1>My Games</h1>} />
-            <Route path="/cerate-game" element={<h1>Create a Game</h1>} />
+            <Route path="/create-game" element={<CreateGamePage />} />
             <Route path="/profile" element={<h1>My Profile</h1>} />
-            <Route path="/login" element={<h1>Log In</h1>} />
+            <Route path="/login" element={<LoginPage />} />
         </Routes>
+        <Footer />
         </BrowserRouter>
     );
 }
