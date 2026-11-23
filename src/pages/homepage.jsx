@@ -48,46 +48,41 @@ export default function HomePage(){
           </li>
         </ol>
       </section>
-              <section className="game-search">
-            <h2>Search </h2>
-            <form onSubmit={handleSearch}>
-                <div className="search-fields">
+      <section className="game-search">
+        <h2>Search </h2>//search function is related to number of gamecards so there are only three rn it will display three sports
+        <form onSubmit={handleSearch}>
+            <div className="search-fields">
                 <div className="search-field">
                     <span className="search-label">Sports</span>
-            <div className="sport-dropdown">
-                <input type="checkbox" id="toggle-drop" />
-                <label htmlFor="toggle-drop" className="sport-toggle">Select Sports</label>
-          <fieldset className="sport-filter">
-            <legend>Sport</legend>
-            {sportOptions.map((sport) => (
-              <label key={sport}>
-                <input type="checkbox" name="sport" value={sport} /> {sport}
-              </label>
-            ))}
-          </fieldset>
-        </div>
-      </div>
-      <div className="search-field">
-        <label htmlFor="search-zip">ZIP Code</label>
-        <input
-          id="search-zip"
-          name="zip"
-          type="text"
-          inputMode="numeric"
-          maxLength={5}
-          placeholder="Enter ZIP code"
-        />
-      </div>
-
-      <div className="search-field">
-        <label htmlFor="search-date">Date</label>
-        <input id="search-date" name="date" type="date" />
-      </div>
-    </div>
+                    <div className="sport-dropdown">
+                        <input type="checkbox" id="toggle-drop" />
+                        <label htmlFor="toggle-drop" className="sport-toggle">Select Sports</label>
+                        <fieldset className="sport-filter">
+                            <legend>Sport</legend>
+                            {sportOptions.map((sport) => (<label key={sport}> <
+                                input type="checkbox" name="sport" value={sport} /> {sport}
+                            </label>))}
+                        </fieldset>
+                    </div>
+                </div>
+                <div className="search-field">
+                    <label htmlFor="search-zip">ZIP Code</label>
+                    <input
+                    id="search-zip"
+                    name="zip"
+                    type="text"
+                    inputMode="numeric"
+                    maxLength={5}
+                    placeholder="Enter ZIP code"/>
+                </div>
+                <div className="search-field">
+                    <label htmlFor="search-date">Date</label>
+                     <input id="search-date" name="date" type="date" />
+                </div>
+            </div>
     <button type="submit">Search</button>
   </form>
 </section>
-      
       <div className="game-content">
         <section className="game-map">
           <h2>Available Games on the Map</h2>
