@@ -5,6 +5,8 @@ import HomePage  from "./pages/HomePage.jsx";
 import LoginPage from './pages/LoginPage.jsx';
 import CreateGamePage from './pages/CreateGamePage.jsx';
 import MyGamePage from './pages/MyGamePage.jsx';
+import QueuePage from './pages/QueuePage.jsx';
+
 export default function App() {
     return (
         <BrowserRouter>

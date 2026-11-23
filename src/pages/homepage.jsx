@@ -1,4 +1,6 @@
 import './HomePage.css'
+import GameCard from '../components/GameCard.jsx';
+import { GAMES } from '../data/games.js';
 
 export default function HomePage(){
     return (
@@ -36,7 +38,9 @@ export default function HomePage(){
         </section>
         <section className="available-games">
           <h2>Available Games</h2>
-          <div className="game-list"></div>
+          <div className="game-list">
+            {GAMES.filter((game) => game.status !== 'closed').map((game) => (<GameCard key={game.id} game={game} />))}
+          </div>
         </section>
       </div>
     </main>
