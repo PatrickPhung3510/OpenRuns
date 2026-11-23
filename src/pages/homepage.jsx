@@ -1,8 +1,27 @@
+import { useState } from 'react';
 import './HomePage.css'
 import GameCard from '../components/GameCard.jsx';
 import { GAMES } from '../data/games.js';
 
 export default function HomePage(){
+    const [filters, setFilters] = useState({ sports: [], zip: '', date: '' });
+    const sportOptions = [...new Set(GAMES.map((game) => game.sport))];
+    function handleSearch(event) {
+        event.preventDefault();
+        const formData = new FormData(event.currentTarget);
+        setFilters({
+            sports: formData.getAll('sport'),
+            zip: formData.get('zip'),
+            date: formData.get('date'),
+        });
+    }
+    const displayedGames = GAMES.filter((game) => {
+        const isAvailable=game.status !== 'closed';
+        const matchesSport =filters.sports.length === 0 || filters.sports.includes(game.sport);
+        const matchesZip = filters.zip === '' || game.location.includes(filters.zip);
+        const matchesDate = filters.date === '' || game.dateKey === filters.date;
+        return isAvailable&&matchesSport && matchesZip && matchesDate;
+    });
     return (
     <main>
       <section className="homepage-intro">
@@ -29,9 +48,46 @@ export default function HomePage(){
           </li>
         </ol>
       </section>
-      <section className="game-search">
-        <h2>Search</h2>
-      </section>
+              <section className="game-search">
+            <h2>Search </h2>
+            <form onSubmit={handleSearch}>
+                <div className="search-fields">
+                <div className="search-field">
+                    <span className="search-label">Sports</span>
+            <div className="sport-dropdown">
+                <input type="checkbox" id="toggle-drop" />
+                <label htmlFor="toggle-drop" className="sport-toggle">Select Sports</label>
+          <fieldset className="sport-filter">
+            <legend>Sport</legend>
+            {sportOptions.map((sport) => (
+              <label key={sport}>
+                <input type="checkbox" name="sport" value={sport} /> {sport}
+              </label>
+            ))}
+          </fieldset>
+        </div>
+      </div>
+      <div className="search-field">
+        <label htmlFor="search-zip">ZIP Code</label>
+        <input
+          id="search-zip"
+          name="zip"
+          type="text"
+          inputMode="numeric"
+          maxLength={5}
+          placeholder="Enter ZIP code"
+        />
+      </div>
+
+      <div className="search-field">
+        <label htmlFor="search-date">Date</label>
+        <input id="search-date" name="date" type="date" />
+      </div>
+    </div>
+    <button type="submit">Search</button>
+  </form>
+</section>
+      
       <div className="game-content">
         <section className="game-map">
           <h2>Available Games on the Map</h2>
@@ -39,7 +95,8 @@ export default function HomePage(){
         <section className="available-games">
           <h2>Available Games</h2>
           <div className="game-list">
-            {GAMES.filter((game) => game.status !== 'closed').map((game) => (<GameCard key={game.id} game={game} />))}
+            {displayedGames.length === 0 && <p>No games match your search.</p>}
+            {displayedGames.map((game) => (<GameCard key={game.id} game={game} />))}
           </div>
         </section>
       </div>
