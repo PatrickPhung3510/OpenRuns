@@ -7,10 +7,11 @@ export default function LoginPage() {
   const [login, setLogin] = useState({ email: '', password: '' });
   const [signup, setSignup] = useState({ name: '', email: '', password: '', zipcode: '' });
 
-  const handleLogin = (e) => {
-    e.preventDefault();
+  function handleLogin(event) {
+    event.preventDefault();
+    onLoginSuccess();
     navigate('/profile');
-  };
+  }
 
   const handleSignup = (e) => {
     e.preventDefault();
