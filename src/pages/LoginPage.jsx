@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router'
 import './LoginPage.css'
 
-export default function LoginPage() {
+export default function LoginPage({ onLoginSuccess }) {
   const navigate = useNavigate();
   const [login, setLogin] = useState({ email: '', password: '' });
   const [signup, setSignup] = useState({ name: '', email: '', password: '', zipcode: '' });
@@ -15,6 +15,7 @@ export default function LoginPage() {
 
   const handleSignup = (e) => {
     e.preventDefault();
+    onLoginSuccess();
     navigate('/profile');
   };
 

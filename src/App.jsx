@@ -2,7 +2,7 @@ import {useState} from 'react';
 import {BrowserRouter, Routes, Route} from 'react-router';
 import Navbar from "./components/Navbar.jsx";
 import Footer from './components/Footer.jsx';
-import HomePage  from "./pages/HomePage.jsx";
+import HomePage  from "./pages/Homepage.jsx";
 import LoginPage from './pages/LoginPage.jsx';
 import CreateGamePage from './pages/CreateGamePage.jsx';
 import MyGamePage from './pages/MyGamePage.jsx';

@@ -1,8 +1,10 @@
 import { Link, NavLink } from 'react-router';
-export default function Navbar() {
+import './NavBar.css';
+
+export default function Navbar({ isLoggedIn }) {
     return(
     <header className="site-header">
-        <nav className="main-nav" aria-label="main naviagation?">
+        <nav className="main-nav" aria-label="main-naviagation?">
             <Link to="/" className="homepage">Pickup Sports Finder</Link>
             <ul className="navLinks">
                 <li>
