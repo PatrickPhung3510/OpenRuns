@@ -86,6 +86,9 @@ export default function HomePage(){
       <div className="game-content">
         <section className="game-map">
           <h2>Available Games on the Map</h2>
+          <div className="map-placeholder">
+            <img src="/img/map.png" alt="map placeholder with map of great seattle area"></img>
+          </div>
         </section>
         <section className="available-games">
           <h2>Available Games</h2>
