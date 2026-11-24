@@ -77,3 +77,13 @@
 .recent-games time { font-style: italic; font-weight: bold; }
 .recent-games p a { color: #345178; text-decoration: underline dotted; }
 .recent-games p a:hover { text-decoration: underline solid; }
+
+.edit-profile-link {
+  margin-left: auto;
+  padding: 0.5rem 0.85rem;
+  border-radius: 6px;
+  background-color: #345178;
+  color: white;
+  text-decoration: none;
+  text-align: center;
+}
