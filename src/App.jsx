@@ -1,5 +1,6 @@
 import {useState} from 'react';
 import {BrowserRouter, Routes, Route} from 'react-router';
+
 import Navbar from "./components/Navbar.jsx";
 import Footer from './components/Footer.jsx';
 import HomePage  from "./pages/homepage.jsx";
@@ -7,6 +8,8 @@ import LoginPage from './pages/LoginPage.jsx';
 import CreateGamePage from './pages/CreateGamePage.jsx';
 import MyGamePage from './pages/MyGamePage.jsx';
 import ProfilePage from './pages/ProfilePage.jsx';
+import QueuePage from './pages/QueuePage.jsx';
+import PeoplePage from './pages/PeoplePage.jsx';
 
 export default function App() {
     const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -22,9 +25,10 @@ export default function App() {
             <Route path="/create-game" element={<CreateGamePage />} />
             <Route path="/profile" element={<ProfilePage/>} />
             <Route path="/login" element={<LoginPage onLoginSuccess={handleLoginSuccess}/>} />
+            <Route path="/queue/:gameId" element={<QueuePage />} />
+            <Route path="/queue/:gameId/players" element={<PeoplePage />} />
         </Routes>
         <Footer />
         </BrowserRouter>
     );
 }
-
