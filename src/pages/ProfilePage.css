@@ -87,3 +87,7 @@
   text-decoration: none;
   text-align: center;
 }
+.profile-tag-button[aria-pressed="true"] {
+  background-color: #345178;
+  color: white;
+}

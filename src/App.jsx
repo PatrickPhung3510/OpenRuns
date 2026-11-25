@@ -1,6 +1,6 @@
 import {useState} from 'react';
 import {BrowserRouter, Routes, Route} from 'react-router';
-
+import EditProfilePage from './pages/EditProfilePage.jsx';
 import Navbar from "./components/Navbar.jsx";
 import Footer from './components/Footer.jsx';
 import HomePage  from "./pages/homepage.jsx";
@@ -13,6 +13,7 @@ import PeoplePage from './pages/PeoplePage.jsx';
 
 export default function App() {
     const [isLoggedIn, setIsLoggedIn] = useState(false);
+    const [profile, setProfile]=useState({name:'', avatarUrl:'', sports:[], socialTags: []});
     function handleLoginSuccess() {
         setIsLoggedIn(true);
     }
@@ -23,7 +24,8 @@ export default function App() {
             <Route path="/" element={<HomePage />} />
             <Route path="/my-games" element={<MyGamePage />} />
             <Route path="/create-game" element={<CreateGamePage />} />
-            <Route path="/profile" element={<ProfilePage/>} />
+            <Route path="/profile" element={<ProfilePage profile={profile}/>} />
+            <Route path="/profile/edit" element={<EditProfilePage profile={profile} onSave={setProfile}/>} />
             <Route path="/login" element={<LoginPage onLoginSuccess={handleLoginSuccess}/>} />
             <Route path="/queue/:gameId" element={<QueuePage />} />
             <Route path="/queue/:gameId/players" element={<PeoplePage />} />
