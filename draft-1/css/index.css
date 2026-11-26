@@ -9,7 +9,7 @@ body{
     font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
     font-size: 1rem;
     line-height: 1.5;
-    color: #728db5;
+    color: #345178;
     background-image: url("../img/paper.jpg");
     background-size: cover;
     background-position: center;
@@ -34,7 +34,7 @@ button {
 footer {
     text-align: center;
     padding: 1.5rem 1rem;
-    color: #728db5;
+    color: #345178;
     font-size: 0.9rem;
     margin-top: 0.25rem;
 }
@@ -473,7 +473,7 @@ footer p {
     border-radius: 5px;
     font: inherit;
     margin-bottom: 1rem;
-    color:#838b96;
+    color: #475569;
  }
 
  .location-row{
@@ -569,7 +569,7 @@ footer p {
     margin-bottom: .5rem;
  }
  .details-p{
-    color: #728db5;
+    color: #345178;
     margin:0;
  }
 

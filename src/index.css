@@ -5,7 +5,7 @@ body {
   font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
   font-size: 1rem;
   line-height: 1.5;
-  color: #728db5;
+  color: #345178;
   background-image: url("/img/paper.jpg");
   background-size: cover;
   background-position: center;
@@ -21,7 +21,7 @@ button { font-family: inherit; font-size: inherit; }
 footer {
   text-align: center;
   padding: 1.5rem 1rem;
-  color: #728db5;
+  color: #345178;
   font-size: 0.9rem;
   margin-top: 0.25rem;
 }
@@ -68,7 +68,7 @@ footer p { margin: 0.25rem 0; }
   border-radius: 5px;
   font: inherit;
   margin-bottom: 1rem;
-  color: #838b96;
+  color: #475569;
 }
 
 /* Shared: game card (home, my-games) */
@@ -94,13 +94,23 @@ footer p { margin: 0.25rem 0; }
 .game-card button:hover { background-color: #1f3959; }
 
 .status-tag {
-  position: absolute;
   top: 1rem;
   right: 1rem;
   padding: 0.3rem 0.75rem;
   border-radius: 50px;
   font-size: 0.8rem;
   font-weight: bold;
+}
+.game-card-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.game-card-heading h3 {
+  margin: 0;
 }
 .status-closed, .status-full { background-color: #fce8e6; color: #b3261e; }
 .status-open { background-color: #e6f4ea; color: #276749; }
@@ -114,3 +124,11 @@ footer p { margin: 0.25rem 0; }
   margin-bottom: 1.5rem;
 }
 .success-message p { margin: 0; font-weight: bold; }
+.site-footer {
+  background-color: #fff;
+}
+
+.site-footer a {
+  color: #1e40af;
+  text-decoration: underline;
+}

@@ -52,16 +52,16 @@ export default function HomePage(){
             <div className="search-fields">
                 <div className="search-field">
                     <span className="search-label">Sports</span>
-                    <div className="sport-dropdown">
-                        <input type="checkbox" id="toggle-drop" />
-                        <label htmlFor="toggle-drop" className="sport-toggle">Select Sports</label>
-                        <fieldset className="sport-filter">
-                            <legend>Sport</legend>
-                            {sportOptions.map((sport) => (<label key={sport}> <
-                                input type="checkbox" name="sport" value={sport} /> {sport}
-                            </label>))}
-                        </fieldset>
-                    </div>
+                    <details className="sport-dropdown">
+                      <summary className="sport-toggle">Select Sports</summary>
+                      <fieldset className="sport-filter">
+                        <legend>Sport</legend>
+                        {sportOptions.map((sport) => (
+                          <label key={sport}>
+                            <input type="checkbox" name="sport" value={sport} /> {sport}
+                          </label>))}
+                      </fieldset>
+                    </details>
                 </div>
                 <div className="search-field">
                     <label htmlFor="search-zip">ZIP Code</label>

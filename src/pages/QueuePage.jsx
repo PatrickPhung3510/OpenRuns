@@ -46,11 +46,11 @@ export default function QueuePage({joinRequests,onRequestJoin}) {
   const statusLabel = getStatusLabel(selectedGame, playerCount);
   const spotsLeft = selectedGame.maxPlayers - playerCount;
   const isFull = spotsLeft <= 0;
-  const pendingRequest = joinRequests.find((request) => request.gameId === gameId && request.status === 'pending');
+  const currentRequest = joinRequests.find((request) => request.gameId === gameId);
   function handleJoinSubmit(event){
     event.preventDefault();
     const message=note.trim();
-    if(!message||pendingRequest){
+    if(!message||currentRequest){
       return ;
     }
     onRequestJoin(gameId, message, isFull ? 'waitlist' : 'queue');
@@ -58,22 +58,23 @@ export default function QueuePage({joinRequests,onRequestJoin}) {
   }
   let joinActions = <p>This game has already happened.</p>;
   if (!isClosed) {
-    joinActions = pendingRequest ? (
-      <p role="status">
-      {pendingRequest.listType === 'waitlist' ? 'Waitlist' : 'Queue'} request submitted. Waiting for the host to review.
-    </p>
-    ) : (
+  if (currentRequest) {
+    const listLabel = currentRequest.listType === 'waitlist'? 'Waitlist': 'Queue';
+    const message = currentRequest.status === 'accepted' ? `${listLabel} request accepted.`: `${listLabel} request submitted. Waiting for the host to review.`;
+    joinActions = <p role="status">{message}</p>;
+  } else {
+    joinActions = (
       <form className="join-form" onSubmit={handleJoinSubmit}>
         <div className="join-note-field">
           <label htmlFor="join-note">Note to the host</label>
-           <textarea id="join-note" value={note} onChange={(event) => setNote(event.target.value)} rows={2}required/>
-           </div>
-      <button type="submit" className="join-button">
-        {isFull ? 'Request to Join Waitlist' : 'Request to Join Queue'}
+          <textarea id="join-note" value={note} onChange={(event) => setNote(event.target.value)} rows={2} required/>
+        </div>
+        <button type="submit" className="join-button">
+          {isFull ? 'Request to Join Waitlist' : 'Request to Join Queue'}
         </button>
-      </form>
-  );
-}
+      </form>);
+  }
+  }
   
 
   return (

@@ -46,26 +46,14 @@
   border-radius: 5px;
   font: inherit;
   background-color: white;
-  color: #838b96;
+  color: #475569;
 }
 
 /* Sport dropdown */
-.sport-dropdown { position: relative; }
-#toggle-drop { position: absolute; opacity: 0; }
 .sport-toggle {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
   cursor: pointer;
 }
-.sport-toggle::after { content: "\25BE"; margin-left: 0.5rem; }
 .sport-filter {
-  display: none;
-  position: absolute;
-  top: 100%;
-  left: 0;
-  width: 100%;
-  z-index: 10;
   margin: 0.25rem 0 0 0;
   padding: 1rem;
   border: 1px solid #ccc;

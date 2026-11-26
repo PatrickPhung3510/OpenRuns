@@ -4,7 +4,7 @@
 
 .details-intro { margin-bottom: 1.5rem; }
 .details-intro h1 { color: #345178; font-size: 2rem; margin-bottom: 0.5rem; }
-.details-p { color: #728db5; margin: 0; }
+.details-p { color: #345178; margin: 0; }
 
 .details-content { display: flex; flex-direction: column; }
 .details-card {
@@ -54,11 +54,11 @@
   display: flex;
 }
 .player-empty { 
-  color: #728db5;
+  color: #345178;
   margin-bottom: 1.5rem;
 }
 .details-note {
-  color: #728db5;
+  color: #345178;
   margin-top: 0.75rem;
 }
 .join-button {

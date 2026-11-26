@@ -16,12 +16,12 @@ function ProfileTags({title, tags, emptyMessage}){
         </section>
     );
 }
-export default function ProfilePage({profile={}}){
+export default function ProfilePage({profile={}, readOnly=false}){
     const{name, avatarUrl, sports=[], socialTags=[]}=profile;
     return (
         <main>
             <header className='profile-header'>
-                <h1>My Profile</h1>
+                <h1>{readOnly ? 'Player Profile' : 'My Profile'}</h1>
             </header>
             <section className='profile-card' aria-label="Profile overview">
                 <img className='profile-picture' src={avatarUrl || '/img/Profile_Placeholder.png'}
@@ -30,9 +30,12 @@ export default function ProfilePage({profile={}}){
                     <h2>{name}</h2>
                 </div>
                 )}
+                {!readOnly && (
                 <Link to="/profile/edit" className="edit-profile-link">
                 Edit Profile
                 </Link>
+                )}
+                
             </section>
             <div className="profile-preferences">
                 <ProfileTags title="My Sports" tags={sports} emptyMessage="No sports added yet." />

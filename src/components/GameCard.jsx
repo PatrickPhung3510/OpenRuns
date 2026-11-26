@@ -6,8 +6,10 @@ export default function GameCard({ game }) {
 
   return (
     <article className="game-card">
-      <span className={`status-tag status-${game.status}`}>{statusLabel}</span>
-      <h3>{game.title}</h3>
+      <header className="game-card-heading">
+        <h3>{game.title}</h3>
+        <span className={`status-tag status-${game.status}`}>{statusLabel}</span>
+      </header>
       <p>Sport: {game.sport}</p>
       <p>Location: {game.location}</p>
       <p>Date: {game.date}</p>
