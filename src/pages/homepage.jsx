@@ -2,6 +2,13 @@ import { useState } from 'react';
 import './HomePage.css'
 import GameCard from '../components/GameCard.jsx';
 import { GAMES } from '../data/games.js';
+import HowItWorks from '../components/HowItWorks.jsx';
+
+const HOW_IT_WORKS = [
+  {title: 'Find a Game', description: 'Search by sport, location, and date to see pickup games near you.'},
+  {title: 'Join the Roster', description: 'Check how many spots are open and add yourself to the game.'},
+  {title: 'Show Up and Play!', description: 'Meet new players and get active in your local community!'},
+];
 
 export default function HomePage(){
     const [filters, setFilters] = useState({ sports: [], zip: '', date: '' });
@@ -34,18 +41,9 @@ export default function HomePage(){
       <section className="how-it-works">
         <h2>How It Works</h2>
         <ol className="steps">
-          <li className="step">
-            <h3>Find a Game</h3>
-            <p>Search by sport, location, and date to see pickup games near you.</p>
-          </li>
-          <li className="step">
-            <h3>Join the Roster</h3>
-            <p>Check how many spots are open and add yourself to the game.</p>
-          </li>
-          <li className="step">
-            <h3>Show Up and Play!</h3>
-            <p>Meet new players and get active in your local community!</p>
-          </li>
+          {HOW_IT_WORKS.map((step) => (
+            <HowItWorks key={step.title} title={step.title} description={step.description} />
+          ))}
         </ol>
       </section>
       <section className="game-search">
