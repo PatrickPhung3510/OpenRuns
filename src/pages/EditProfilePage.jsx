@@ -79,7 +79,7 @@ function handleSubmit(event){
                     <TagPicker title="My Sports" options={SPORTS} selected={draft.sports} onToggle={(tag)=>toggleTag('sports',tag)}/>
                     <TagPicker title="My Social Tags" options={SOCIAL_TAGS} selected={draft.socialTags} onToggle={(tag)=>toggleTag('socialTags',tag)}/>
                     <div className="profile-tag-options">
-                        <button type="submit" className="profile-tag-button" disabled={photoLoading || Boolean(photoError)}>
+                        <button type="submit" className="save-profile-button">
                             Save Changes
                         </button>
                         <Link to="/profile" className="profile-tag-button">

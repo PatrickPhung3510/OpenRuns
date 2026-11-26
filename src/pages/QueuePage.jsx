@@ -20,10 +20,9 @@ function DetailRow({ label, value }) {
   return <p><strong>{label}:</strong> {value}</p>;
 }
 
-export default function QueuePage() {
+export default function QueuePage({joinRequests,onRequestJoin}) {
   const { gameId } = useParams();
-  const [joinedGameId, setJoinedGameId] = useState(null);
-
+  const [note, setNote]=useState('');
   let selectedGame = undefined;
   for (const game of GAMES) {
     if (String(game.id) === gameId) {
@@ -42,74 +41,40 @@ export default function QueuePage() {
       </main>
     );
   }
-
   const isClosed = selectedGame.status === 'closed';
-  const hasJoined = joinedGameId === selectedGame.id;
-  const joinsWaitlist = selectedGame.players >= selectedGame.maxPlayers;
-
-  let playerCount = selectedGame.players;
-  let waitlistCount = 0;
-  if (hasJoined && joinsWaitlist) {
-    waitlistCount = 1;
-  }
-  if (hasJoined && !joinsWaitlist) {
-    playerCount = selectedGame.players + 1;
-  }
-
+  const playerCount = selectedGame.players;
   const statusLabel = getStatusLabel(selectedGame, playerCount);
   const spotsLeft = selectedGame.maxPlayers - playerCount;
-
-  let action = 'Join';
-  if (hasJoined) {
-    action = 'Leave';
-  }
-
-  let position = 'Queue';
-  if (joinsWaitlist) {
-    position = 'Waitlist';
-  }
-
-  const joinLabel = `${action} ${position}`;
-
-  let joinMessage = '';
-  if (hasJoined && joinsWaitlist) {
-    joinMessage = 'You are on the waitlist';
-  } else if (hasJoined) {
-    joinMessage = 'You are in the queue';
-  }
-
-  function handleJoinToggle() {
-    if (hasJoined) {
-      setJoinedGameId(null);
-    } else {
-      setJoinedGameId(selectedGame.id);
+  const isFull = spotsLeft <= 0;
+  const pendingRequest = joinRequests.find((request) => request.gameId === gameId && request.status === 'pending');
+  function handleJoinSubmit(event){
+    event.preventDefault();
+    const message=note.trim();
+    if(!message||pendingRequest){
+      return ;
     }
+    onRequestJoin(gameId, message, isFull ? 'waitlist' : 'queue');
+    setNote('');
   }
-
-  let spotsRow = null;
-  if (!isClosed && spotsLeft > 0) {
-    spotsRow = <DetailRow label="Spots Left" value={spotsLeft} />;
-  }
-
-  let waitlistSection = null;
-  if (waitlistCount > 0) {
-    waitlistSection = (
-      <>
-        <h3>Waitlist ({waitlistCount})</h3>
-        <PlayerList count={waitlistCount} />
-      </>
-    );
-  }
-
-  let joinActions = <p className="details-note">This game has already happened</p>;
+  let joinActions = <p>This game has already happened.</p>;
   if (!isClosed) {
-    joinActions = (
-      <>
-        <button type="button" className="join-button" onClick={handleJoinToggle}>{joinLabel}</button>
-        <p className="details-note" role="status">{joinMessage}</p>
-      </>
-    );
-  }
+    joinActions = pendingRequest ? (
+      <p role="status">
+      {pendingRequest.listType === 'waitlist' ? 'Waitlist' : 'Queue'} request submitted. Waiting for the host to review.
+    </p>
+    ) : (
+      <form className="join-form" onSubmit={handleJoinSubmit}>
+        <div className="join-note-field">
+          <label htmlFor="join-note">Note to the host</label>
+           <textarea id="join-note" value={note} onChange={(event) => setNote(event.target.value)} rows={2}required/>
+           </div>
+      <button type="submit" className="join-button">
+        {isFull ? 'Request to Join Waitlist' : 'Request to Join Queue'}
+        </button>
+      </form>
+  );
+}
+  
 
   return (
     <main className="game-details">
@@ -126,13 +91,12 @@ export default function QueuePage() {
           <DetailRow label="Date" value={selectedGame.date} />
           <DetailRow label="Location" value={selectedGame.location} />
           <DetailRow label="Status" value={statusLabel} />
-          {spotsRow}
+          {!isClosed && spotsLeft > 0 && (<DetailRow label="Spots Left" value={spotsLeft} />)}
         </section>
         <section className="details-card">
           <h2>Players</h2>
           <h3>Queue ({playerCount}/{selectedGame.maxPlayers})</h3>
           <PlayerList count={Math.min(playerCount, SHOW_AVATARS)} />
-          {waitlistSection}
           <Link to={`/queue/${selectedGame.id}/players`} className="view-players">View All Players</Link>
           {joinActions}
         </section>

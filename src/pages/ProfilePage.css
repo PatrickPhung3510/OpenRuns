@@ -91,3 +91,11 @@
   background-color: #345178;
   color: white;
 }
+.save-profile-button {
+  margin-top: 1rem;
+}
+.profile-tag-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}

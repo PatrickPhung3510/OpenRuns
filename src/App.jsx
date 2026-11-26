@@ -15,6 +15,12 @@ import { PROFILE } from './data/profile.js';
 export default function App() {
     const [isLoggedIn, setIsLoggedIn] = useState(false);
     const [profile, setProfile]= useState(PROFILE);
+    const [joinRequests, setJoinRequests] = useState([]);
+    function submitJoinRequest(gameId, note, listType) {
+    const request = { id: crypto.randomUUID(),gameId,player: { ...profile },note,listType, status: 'pending',
+    };
+    setJoinRequests((current) => [...current, request]);
+}
     function handleLoginSuccess() {
         setIsLoggedIn(true);
     }
@@ -28,7 +34,7 @@ export default function App() {
             <Route path="/profile" element={<ProfilePage profile={profile}/>} />
             <Route path="/profile/edit" element={<EditProfilePage profile={profile} onSave={setProfile}/>} />
             <Route path="/login" element={<LoginPage onLoginSuccess={handleLoginSuccess}/>} />
-            <Route path="/queue/:gameId" element={<QueuePage />} />
+            <Route path="/queue/:gameId" element={<QueuePage joinRequests={joinRequests} onRequestJoin={submitJoinRequest}/>} />
             <Route path="/queue/:gameId/players" element={<PeoplePage />} />
         </Routes>
         <Footer />
