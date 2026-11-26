@@ -32,7 +32,7 @@ export default function EditProfilePage({profile, onSave}){
     function toggleTag(num, tag){
         setDraft((current)=>{
             const selected=current[num];
-            const nextSelected =selected.includes(tag) ? selected.filter((selectedTag)=> selectedTag !=tag) : [...selected, tag];
+            const nextSelected =selected.includes(tag) ? selected.filter((selectedTag)=> selectedTag !== tag) : [...selected, tag];
             return {...current, [num]: nextSelected}
         });
     }
@@ -46,8 +46,8 @@ function handlePhotoChange(event){
     setPhotoError('');
     setPhotoLoading(true);
     reader.onload=()=>{setDraft((current)=>({...current, avatarUrl : reader.result}));}
-    reader.onerror=()=>{setPhotoError(false);}
-    reader.onloadend=()=>{setPhotoLoading(true);};
+    reader.onerror=()=>{setPhotoError('Could not read that image. Please try another file.');}
+    reader.onloadend=()=>{setPhotoLoading(false);};
     reader.readAsDataURL(file);
 }
 function handleSubmit(event){

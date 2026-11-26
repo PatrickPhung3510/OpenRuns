@@ -10,10 +10,11 @@ import MyGamePage from './pages/MyGamePage.jsx';
 import ProfilePage from './pages/ProfilePage.jsx';
 import QueuePage from './pages/QueuePage.jsx';
 import PeoplePage from './pages/PeoplePage.jsx';
+import { PROFILE } from './data/profile.js';
 
 export default function App() {
     const [isLoggedIn, setIsLoggedIn] = useState(false);
-    const [profile, setProfile]=useState({name:'', avatarUrl:'', sports:[], socialTags: []});
+    const [profile, setProfile]= useState(PROFILE);
     function handleLoginSuccess() {
         setIsLoggedIn(true);
     }
