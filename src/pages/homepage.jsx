@@ -49,7 +49,7 @@ export default function HomePage(){
         </ol>
       </section>
       <section className="game-search">
-        <h2>Search </h2>//search function is related to number of gamecards so there are only three rn it will display three sports
+        <h2>Search</h2>
         <form onSubmit={handleSearch}>
             <div className="search-fields">
                 <div className="search-field">

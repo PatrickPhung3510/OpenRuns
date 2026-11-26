@@ -1,5 +1,5 @@
 import { Link, NavLink } from 'react-router';
-import './NavBar.css';
+import './Navbar.css';
 
 export default function Navbar({ isLoggedIn }) {
     return(
