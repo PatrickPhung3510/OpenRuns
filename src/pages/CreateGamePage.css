@@ -1,23 +1,59 @@
+/* Shared by Login and Create Game pages */
 .auth-content {
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
-  padding: 1rem 1rem 3rem 1rem;
-  max-width: 900px;
+  padding: 1rem 1.5rem 3rem;
+  max-width: 960px;
   margin: 0 auto;
 }
-.auth-card button {
-  padding: 0.75rem;
-  background-color: #1f3959;
-  color: white;
+
+.game-search > .form-container {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.form-container button {
+  padding: 0.85rem 1.5rem;
+  background-color: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
   border: none;
-  border-radius: 5px;
+  border-radius: 999px;
   cursor: pointer;
   margin-top: 0.5rem;
 }
-.auth-card button:hover { background-color: #345178; }
+.form-container button:hover { background-color: var(--accent-hover); }
+
+.form-container input:focus,
+.form-container select:focus,
+.form-container textarea:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  border-color: var(--accent);
+}
+
+.location-row,
+.datetime-row {
+  display: flex;
+  flex-direction: column;
+}
+.location-field,
+.zipcode-field,
+.date-field,
+.time-field {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
 
 @media (min-width: 768px) {
   .auth-content { flex-direction: row; align-items: flex-start; }
   .auth-card { flex: 1; }
+  .location-row,
+  .datetime-row { flex-direction: row; gap: 1rem; }
+  .location-field { flex: 3; }
+  .zipcode-field,
+  .date-field,
+  .time-field { flex: 1; }
 }
