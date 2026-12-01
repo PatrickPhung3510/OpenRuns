@@ -35,7 +35,7 @@ export default function HomePage(){
       <section className="homepage-intro">
         <h1>Find your next pickup game here.</h1>
         <p>
-          Discover local pickup sport games, meet new players and engage in your local community!
+          Discover local pickup sport games, meet new players, and engage in your local community!
         </p>
         <div className="hero-actions">
           <a href="#search" className="hero-button hero-button-primary">Browse games</a>
