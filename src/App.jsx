@@ -11,6 +11,7 @@ import ProfilePage from './pages/ProfilePage.jsx';
 import QueuePage from './pages/QueuePage.jsx';
 import PeoplePage from './pages/PeoplePage.jsx';
 import { PROFILE } from './data/profile.js';
+import { getDatabase } from 'firebase/database';
 
 export default function App() {
     const [isLoggedIn, setIsLoggedIn] = useState(false);
