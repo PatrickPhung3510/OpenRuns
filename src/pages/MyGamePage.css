@@ -1,3 +1,17 @@
-.my-games { padding: 1rem; }
-.my-game-list { display: flex; flex-direction: column; }
-.my-game-list .game-card { padding: 1rem; }
+.my-games {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+.my-games h2 {
+  font-size: 1.5rem;
+  text-transform: uppercase;
+  margin: 2rem 0 1rem;
+}
+.my-games h2:first-child { margin-top: 0; }
+.my-game-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem;
+}
+.my-game-list .game-card { margin-bottom: 0; }

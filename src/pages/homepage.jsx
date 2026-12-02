@@ -3,6 +3,7 @@ import './HomePage.css'
 import GameCard from '../components/GameCard.jsx';
 import { GAMES } from '../data/games.js';
 import HowItWorks from '../components/HowItWorks.jsx';
+import { Link } from 'react-router';
 
 const HOW_IT_WORKS = [
   {title: 'Find a Game', description: 'Search by sport, location, and date to see pickup games near you.'},
@@ -34,19 +35,22 @@ export default function HomePage(){
       <section className="homepage-intro">
         <h1>Find your next pickup game here.</h1>
         <p>
-          Discover local pickup sport games, meet new players and engage in
-          your local community!
+          Discover local pickup sport games, meet new players, and engage in your local community!
         </p>
+        <div className="hero-actions">
+          <a href="#search" className="hero-button hero-button-primary">Browse games</a>
+          <Link to="/create-game" className="hero-button hero-button-secondary">Host a game</Link>
+        </div>
       </section>
       <section className="how-it-works">
         <h2>How It Works</h2>
         <ol className="steps">
-          {HOW_IT_WORKS.map((step) => (
-            <HowItWorks key={step.title} title={step.title} description={step.description} />
+          {HOW_IT_WORKS.map((step, index) => (
+            <HowItWorks key={step.title} number={index + 1} title={step.title} description={step.description} />
           ))}
         </ol>
       </section>
-      <section className="game-search">
+      <section className="game-search" id="search">
         <h2>Search</h2>
         <form onSubmit={handleSearch}>
             <div className="search-fields">

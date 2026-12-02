@@ -4,8 +4,8 @@ import './Navbar.css';
 export default function Navbar({ isLoggedIn }) {
     return(
     <header className="site-header">
-        <nav className="main-nav" aria-label="main-naviagation?">
-            <Link to="/" className="homepage">Pickup Sports Finder</Link>
+        <nav className="main-nav" aria-label="Main navigation">
+            <Link to="/" className="homepage">Pickup Sports Finder<span>.</span></Link>
             <ul className="navLinks">
                 <li>
                     <NavLink to="/" end>Find Games</NavLink>
