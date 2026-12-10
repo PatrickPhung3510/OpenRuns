@@ -11,7 +11,7 @@ const HOW_IT_WORKS = [
   {title: 'Show Up and Play!', description: 'Meet new players and get active in your local community!'},
 ];
 
-export default function HomePage(){
+export default function HomePage({ profile }){
     const [filters, setFilters] = useState({ sports: [], zip: '', date: '' });
     const sportOptions = [...new Set(GAMES.map((game) => game.sport))];
     function handleSearch(event) {
@@ -96,7 +96,13 @@ export default function HomePage(){
           <h2>Available Games</h2>
           <div className="game-list">
             {displayedGames.length === 0 && <p>No games match your search.</p>}
-            {displayedGames.map((game) => (<GameCard key={game.id} game={game} />))}
+            {displayedGames.map((game) => (
+              <GameCard 
+                key={game.id} 
+                game={game} 
+                profile={profile} 
+              />))
+            }
           </div>
         </section>
       </div>
