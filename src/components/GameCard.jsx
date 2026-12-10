@@ -1,5 +1,7 @@
 import { useNavigate } from 'react-router';
 
+import SpotsLeft from './SpotsLeft.jsx';
+
 export default function GameCard({ game }) {
   const navigate = useNavigate();
   const statusLabel = game.status.charAt(0).toUpperCase() + game.status.slice(1);
@@ -14,8 +16,7 @@ export default function GameCard({ game }) {
       <p>Location: {game.location}</p>
       <p>Date: {game.date}</p>
       <p>Skill Level: {game.skillLevel}</p>
-      <p>Players: {game.players}/{game.maxPlayers}</p>
-      {game.status !== 'closed' && <p>Status: {statusLabel}</p>}
+      <SpotsLeft players={game.players} maxPlayers={game.maxPlayers} />
       <button type="button" onClick={() => navigate(`/queue/${game.id}`)}>
         Details
       </button>
