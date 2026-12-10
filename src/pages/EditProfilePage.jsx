@@ -22,8 +22,6 @@ function TagPicker({title,options,selected,onToggle}){
 }
 export default function EditProfilePage({profile, onSave}){
     const [draft, setDraft]=useState(profile);
-    const [photoLoading, setPhotoLoading]=useState(false);
-    const [photoError,setPhotoError]=useState('');
     const navigate =useNavigate();
     function handleNameChange(event){
         const name=event.target.value;
@@ -36,25 +34,8 @@ export default function EditProfilePage({profile, onSave}){
             return {...current, [num]: nextSelected}
         });
     }
-
-function handlePhotoChange(event){
-    const file=event.target.files[0];
-    if(!file){
-        return;
-    }
-    const reader=new FileReader();
-    setPhotoError('');
-    setPhotoLoading(true);
-    reader.onload=()=>{setDraft((current)=>({...current, avatarUrl : reader.result}));}
-    reader.onerror=()=>{setPhotoError('Could not read that image. Please try another file.');}
-    reader.onloadend=()=>{setPhotoLoading(false);};
-    reader.readAsDataURL(file);
-}
 function handleSubmit(event){
     event.preventDefault();
-    if (photoLoading || photoError){
-        return;
-    }
     onSave({...draft, name:draft.name.trim()});
     navigate('/profile');}
     return  <main>
@@ -64,13 +45,6 @@ function handleSubmit(event){
                 <form className="profile-preferences" onSubmit={handleSubmit}>
                     <div className="profile-tag-group">
                         <img className="profile-picture" src={draft.avatarUrl || DEFAULT_AVATAR} alt="profile photo preview" />
-                        <div>
-                    <label htmlFor="profile-photo">
-                     Change Profile PHoto   
-                    </label>
-                    <input id="profile-photo" type="file" accept="image/*" disabled={photoLoading} onChange={handlePhotoChange}/>
-                    </div>
-                    {photoError && <p role="alert">{photoError}</p>}
                     </div>
                     <div className="profile-tag-group">
                         <label htmlFor="profile-name">Display Name</label>
