@@ -1,23 +1,45 @@
-import { useState } from 'react'
-import { useNavigate } from 'react-router'
-import './LoginPage.css'
+import { useState } from 'react';
+import { useNavigate } from 'react-router';
+import {
+  signInWithEmailAndPassword,
+  createUserWithEmailAndPassword,
+  updateProfile,
+} from 'firebase/auth';
+import { auth } from '../firebase.js';
+import './LoginPage.css';
 
-export default function LoginPage({ onLoginSuccess }) {
+export default function LoginPage() {
   const navigate = useNavigate();
   const [login, setLogin] = useState({ email: '', password: '' });
   const [signup, setSignup] = useState({ name: '', email: '', password: '', zipcode: '' });
+  const [error, setError] = useState('');
 
-  function handleLogin(event) {
+  async function handleLogin(event) {
     event.preventDefault();
-    onLoginSuccess();
-    navigate('/profile');
+    setError('');
+    try {
+      await signInWithEmailAndPassword(auth, login.email, login.password);
+      navigate('/profile');
+    } catch (err) {
+      setError('Wrong email or password.');
+    }
   }
 
-  const handleSignup = (e) => {
-    e.preventDefault();
-    onLoginSuccess();
-    navigate('/profile');
-  };
+  async function handleSignup(event) {
+    event.preventDefault();
+    setError('');
+    try {
+      const credential = await createUserWithEmailAndPassword(
+        auth,
+        signup.email,
+        signup.password
+      );
+      await updateProfile(credential.user, { displayName: signup.name });
+      navigate('/profile');
+    } catch (err) {
+      setError('Could not create the account. The email may already be in use.');
+    }
+  }
 
   return (
     <main>
@@ -25,6 +47,8 @@ export default function LoginPage({ onLoginSuccess }) {
         <h1>Welcome!</h1>
         <p>Log in to join games, or create an account to get started.</p>
       </section>
+
+      {error && <p role="alert">{error}</p>}
 
       <div className="auth-content">
         <section className="form-container auth-card">

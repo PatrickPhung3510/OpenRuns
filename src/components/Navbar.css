@@ -38,7 +38,8 @@
   padding: 0;
 }
 
-.navLinks a {
+.navLinks a,
+.navLinks .logout-button {
   display: inline-block;
   padding: 0.6rem 0.9rem;
   color: var(--text-muted);
@@ -58,7 +59,7 @@
   border-bottom-color: var(--accent);
 }
 
-.navLinks li:last-child a {
+.navLinks a.nav-cta {
   margin-left: 0.5rem;
   padding: 0.6rem 1.2rem;
   border-radius: 999px;
@@ -67,8 +68,17 @@
   color: var(--on-accent);
   font-weight: 700;
 }
-.navLinks li:last-child a:hover {
+
+.navLinks a:hover,
+.navLinks .logout-button:hover {
   background-color: var(--accent-hover);
+}
+
+.logout-button {
+  background: none;
+  border: none;
+  font: inherit;
+  cursor: pointer;
 }
 
 @media (max-width: 600px) {
