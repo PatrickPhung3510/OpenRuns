@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import './HomePage.css'
 import GameCard from '../components/GameCard.jsx';
-import { GAMES } from '../data/games.js';
 import HowItWorks from '../components/HowItWorks.jsx';
 import { Link } from 'react-router';
 
@@ -11,9 +10,9 @@ const HOW_IT_WORKS = [
   {title: 'Show Up and Play!', description: 'Meet new players and get active in your local community!'},
 ];
 
-export default function HomePage({ profile }){
+export default function HomePage({ games, profile }){
     const [filters, setFilters] = useState({ sports: [], zip: '', date: '' });
-    const sportOptions = [...new Set(GAMES.map((game) => game.sport))];
+    const sportOptions = [...new Set(games.map((game) => game.sport))];
     function handleSearch(event) {
         event.preventDefault();
         const formData = new FormData(event.currentTarget);
@@ -23,13 +22,15 @@ export default function HomePage({ profile }){
             date: formData.get('date'),
         });
     }
-    const displayedGames = GAMES.filter((game) => {
-        const isAvailable=game.status !== 'closed';
-        const matchesSport =filters.sports.length === 0 || filters.sports.includes(game.sport);
-        const matchesZip = filters.zip === '' || game.location.includes(filters.zip);
+
+    const displayedGames = games.filter((game) => {
+        const isAvailable = game.status !== 'closed';
+        const matchesSport = filters.sports.length === 0 || filters.sports.includes(game.sport);
+        const matchesZip = filters.zip === '' || game.zipcode === filters.zip;
         const matchesDate = filters.date === '' || game.dateKey === filters.date;
-        return isAvailable&&matchesSport && matchesZip && matchesDate;
+        return isAvailable && matchesSport && matchesZip && matchesDate;
     });
+
     return (
     <main>
       <section className="homepage-intro">
