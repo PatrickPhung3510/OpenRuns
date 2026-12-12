@@ -1,10 +1,9 @@
-import { GAMES } from '../data/games';
 import GameCard from '../components/GameCard';
 import './MyGamePage.css';
 
-export default function MyGamePage({ profile }) {
-  const upcoming = GAMES.filter((g) => g.status !== 'closed');
-  const expired = GAMES.filter((g) => g.status === 'closed');
+export default function MyGamePage({ games, profile }) {
+  const upcoming = games.filter((g) => g.status !== 'closed');
+  const expired = games.filter((g) => g.status === 'closed');
 
   return (
     <main>
