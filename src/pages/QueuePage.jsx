@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { Link, useParams } from 'react-router';
 import PlayerList from '../components/PlayerList.jsx';
-import { GAMES } from '../data/games.js';
 import './QueuePage.css';
 
 const SHOW_AVATARS = 6;
@@ -20,15 +19,10 @@ function DetailRow({ label, value }) {
   return <p><strong>{label}:</strong> {value}</p>;
 }
 
-export default function QueuePage({joinRequests,onRequestJoin}) {
+export default function QueuePage({ games, joinRequests, onRequestJoin }) {
   const { gameId } = useParams();
   const [note, setNote]=useState('');
-  let selectedGame = undefined;
-  for (const game of GAMES) {
-    if (String(game.id) === gameId) {
-      selectedGame = game;
-    }
-  }
+  const selectedGame = games.find((game) => game.id === gameId);
 
   if (!selectedGame) {
     return (
@@ -93,6 +87,8 @@ export default function QueuePage({joinRequests,onRequestJoin}) {
           <DetailRow label="Location" value={selectedGame.location} />
           <DetailRow label="Status" value={statusLabel} />
           {!isClosed && spotsLeft > 0 && (<DetailRow label="Spots Left" value={spotsLeft} />)}
+          {selectedGame.hostName && <DetailRow label="Host" value={selectedGame.hostName} />}
+          {selectedGame.description && <DetailRow label="Description" value={selectedGame.description} />}
         </section>
         <section className="details-card">
           <h2>Players</h2>

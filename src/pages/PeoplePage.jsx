@@ -1,7 +1,6 @@
 import { Link, useParams } from 'react-router';
 import { useState } from 'react';
 import PlayerList from '../components/PlayerList.jsx';
-import { GAMES } from '../data/games.js';
 import './QueuePage.css';
 
 function getStatusLabel(game) {
@@ -14,15 +13,11 @@ function getStatusLabel(game) {
   return 'Open';
 }
 
-export default function PeoplePage({ joinRequests, onAccept, onRemove }) {
+export default function PeoplePage({ games, joinRequests, onAccept, onRemove }) {
   const { gameId } = useParams();
   const [showHostView, setShowHostView] = useState(false);
-  let selectedGame = undefined;
-  for (const game of GAMES) {
-    if (String(game.id) === gameId) {
-      selectedGame = game;
-    }
-  }
+  const selectedGame = games.find((game) => game.id === gameId);
+
   if (!selectedGame) {
     return (
       <main className="game-details">
