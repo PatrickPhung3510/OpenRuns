@@ -1,5 +1,5 @@
 import {useState} from 'react';
-import {BrowserRouter, Routes, Route, useParams} from 'react-router';
+import {BrowserRouter, Routes, Route} from 'react-router';
 import EditProfilePage from './pages/EditProfilePage.jsx';
 import Navbar from "./components/Navbar.jsx";
 import Footer from './components/Footer.jsx';
@@ -10,6 +10,7 @@ import MyGamePage from './pages/MyGamePage.jsx';
 import ProfilePage from './pages/ProfilePage.jsx';
 import QueuePage from './pages/QueuePage.jsx';
 import PeoplePage from './pages/PeoplePage.jsx';
+import PlayerProfilePage from './pages/PlayerProfilePage.jsx';
 import { PROFILE } from './data/profile.js';
 import { getDatabase, ref, set as firebaseSet } from 'firebase/database';
 
@@ -47,12 +48,4 @@ export default function App() {
         <Footer />
         </BrowserRouter>
     );
-}
-function PlayerProfilePage({ joinRequests }) {
-  const { gameId, requestId } = useParams();
-  const request = joinRequests.find((item) => item.gameId === gameId && item.id === requestId);
-  if (!request) {
-    return <main><h1>Player profile not found</h1></main>;
-  }
-  return <ProfilePage profile={request.player} readOnly />;
 }
