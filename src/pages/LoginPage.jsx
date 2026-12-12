@@ -5,7 +5,8 @@ import {
   createUserWithEmailAndPassword,
   updateProfile,
 } from 'firebase/auth';
-import { auth } from '../firebase.js';
+import { ref, set } from 'firebase/database';
+import { auth, db } from '../firebase.js';
 import './LoginPage.css';
 
 export default function LoginPage() {
@@ -35,6 +36,12 @@ export default function LoginPage() {
         signup.password
       );
       await updateProfile(credential.user, { displayName: signup.name });
+      await set(ref(db, `users/${credential.user.uid}/profile`), {
+        name: signup.name,
+        avatarUrl: '',
+        sports: [],
+        socialTags: [],
+      });
       navigate('/profile');
     } catch (err) {
       setError('Could not create the account. The email may already be in use.');
