@@ -34,8 +34,8 @@ export default function App() {
         <BrowserRouter>
         <Navbar isLoggedIn={isLoggedIn}/>
         <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/my-games" element={<MyGamePage />} />
+            <Route path="/" element={<HomePage profile={profile} />} />
+            <Route path="/my-games" element={<MyGamePage profile={profile} />} />
             <Route path="/create-game" element={<CreateGamePage />} />
             <Route path="/profile" element={<ProfilePage profile={profile}/>} />
             <Route path="/profile/edit" element={<EditProfilePage profile={profile} onSave={setProfile}/>} />
