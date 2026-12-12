@@ -8,7 +8,7 @@ function ProfileTags({ title, tags, emptyMessage }) {
       <h2>{title}</h2>
       {tags.length > 0 ? (
         <ul className='sports-tag'>
-          {tags.map((tag) => (<li key={tag}>{tag}</li>))}
+          {tagItems}
         </ul>
       ) : (<p>{emptyMessage}</p>
       )}

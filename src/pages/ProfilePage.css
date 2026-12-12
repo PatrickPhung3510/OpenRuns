@@ -115,7 +115,6 @@
   color: var(--heading);
   font: inherit;
 }
-.profile-tag-group input[type="file"] { color: var(--text-muted); }
 .profile-tag-group [role="alert"] { color: #FCA5A5; margin: 0; }
 
 .profile-tag-options {

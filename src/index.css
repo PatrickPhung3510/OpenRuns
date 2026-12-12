@@ -103,7 +103,7 @@ footer p { margin: 0.25rem 0; }
 }
 .game-card h3 { font-size: 1.25rem; margin-top: 1rem; }
 .game-card p { margin: 0.4rem 0; color: var(--text-muted); }
-.game-card button {
+.game-card-details {
   color: var(--on-accent);
   background-color: var(--accent);
   border: none;
@@ -112,8 +112,9 @@ footer p { margin: 0.25rem 0; }
   margin-top: 1rem;
   border-radius: 999px;
   cursor: pointer;
+  text-decoration: none;
 }
-.game-card button:hover { background-color: var(--accent-hover); }
+.game-card-details:hover { background-color: var(--accent-hover); }
 
 .status-tag {
   top: 1rem;
