@@ -161,10 +161,9 @@
 }
 .game-list .game-card { margin-bottom: 0; }
 .game-list > p { color: var(--text-muted); }
-.map-placeholder img {
-  display: block;
+.game-map-canvas {
   width: 100%;
-  height: auto;
+  height: 22rem;
   border-radius: 16px;
   border: 1px solid var(--border);
 }
@@ -179,4 +178,5 @@
   .game-search > form .search-fields { flex: 1; flex-direction: row; gap: 1rem; }
   .search-field { margin-bottom: 0; }
   .game-search > form button { margin-top: 0; min-width: 160px; height: 50px; }
+  .game-map-canvas { height: 30rem; }
 }

@@ -3,6 +3,7 @@ import './HomePage.css'
 import GameCard from '../components/GameCard.jsx';
 import HowItWorks from '../components/HowItWorks.jsx';
 import { Link } from 'react-router';
+import GameMap from '../components/GameMap.jsx';
 
 const HOW_IT_WORKS = [
   {title: 'Find a Game', description: 'Search by sport, location, and date to see pickup games near you.'},
@@ -114,9 +115,7 @@ export default function HomePage({ games, profile }){
       <div className="game-content">
         <section className="game-map">
           <h2>Available Games on the Map</h2>
-          <div className="map-placeholder">
-            <img src="/img/map.png" alt="map placeholder with map of great seattle area"></img>
-          </div>
+          <GameMap/>
         </section>
         <section className="available-games">
           <h2>Available Games</h2>
