@@ -1,9 +1,13 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router';
+import { useNavigate, Link } from 'react-router';
+import { ref, push } from 'firebase/database';
+import { db } from '../firebase.js';
 import './CreateGamePage.css';
 
-export default function CreateGamePage() {
+export default function CreateGamePage({ user }) {
   const navigate = useNavigate();
+  const [error, setError] = useState('');
+  const [submitting, setSubmitting] = useState(false);
   const [form, setForm] = useState({
     sport: '',
     skillLevel: '',
@@ -19,11 +23,53 @@ export default function CreateGamePage() {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log('New game:', form);
-    navigate('/my-games');
+    if (!user) {
+      return;
+    }
+    setError('');
+    setSubmitting(true);
+
+    const newGame = {
+      title: `${form.sport} at ${form.location.trim()}`,
+      sport: form.sport,
+      skillLevel: form.skillLevel,
+      location: form.location.trim(),
+      zipcode: form.zipcode.trim(),
+      date: form.date,
+      time: form.time,
+      maxPlayers: Number(form.maxPlayers),
+      players: 1,
+      description: form.description.trim(),
+      hostId: user.uid,
+      hostName: user.displayName || 'Host',
+      createdAt: Date.now(),
+    };
+
+    try {
+      const newGameRef = await push(ref(db, 'games'), newGame);
+      navigate(`/queue/${newGameRef.key}`);
+    } catch (err) {
+      console.error(err);
+      setError('Could not publish the game. Please try again.');
+      setSubmitting(false);
+    }
   };
+
+  if (!user) {
+    return (
+      <main>
+        <section className="game-search">
+          <div className="form-container">
+            <h2>Log in to host a game</h2>
+            <p>You need an account to create a pickup game.</p>
+            <Link to="/login">Log In / Sign Up</Link>
+          </div>
+        </section>
+      </main>
+    );
+  }
 
   return (
     <main>
@@ -40,12 +86,12 @@ export default function CreateGamePage() {
               required
             >
               <option value="" disabled>Select a sport</option>
-              <option value="baseball">Baseball</option>
-              <option value="basketball">Basketball</option>
-              <option value="volleyball">Volleyball</option>
-              <option value="soccer">Soccer</option>
-              <option value="tennis">Tennis</option>
-              <option value="pickleball">Pickleball</option>
+              <option value="Baseball">Baseball</option>
+              <option value="Basketball">Basketball</option>
+              <option value="Volleyball">Volleyball</option>
+              <option value="Soccer">Soccer</option>
+              <option value="Tennis">Tennis</option>
+              <option value="Pickleball">Pickleball</option>
             </select>
 
             <label htmlFor="skill-level">Skill Level</label>
@@ -57,10 +103,10 @@ export default function CreateGamePage() {
               required
             >
               <option value="" disabled>Select a skill level</option>
-              <option value="all">All levels Welcome</option>
-              <option value="beginner">Beginner</option>
-              <option value="intermediate">Intermediate</option>
-              <option value="advanced">Advanced</option>
+              <option value="All Levels">All levels Welcome</option>
+              <option value="Beginner">Beginner</option>
+              <option value="Intermediate">Intermediate</option>
+              <option value="Advanced">Advanced</option>
             </select>
 
             <div className="location-row">
@@ -73,6 +119,7 @@ export default function CreateGamePage() {
                   placeholder="Enter Location"
                   value={form.location}
                   onChange={handleChange}
+                  required
                 />
               </div>
               <div className="zipcode-field">
@@ -86,6 +133,7 @@ export default function CreateGamePage() {
                   maxLength={5}
                   value={form.zipcode}
                   onChange={handleChange}
+                  required
                 />
               </div>
             </div>
@@ -138,7 +186,10 @@ export default function CreateGamePage() {
               onChange={handleChange}
             />
 
-            <button type="submit">Publish Game</button>
+            {error && <p role="alert">{error}</p>}
+            <button type="submit" disabled={submitting}>
+              {submitting ? 'Publishing...' : 'Publish Game'}
+            </button>
           </form>
         </div>
       </section>
