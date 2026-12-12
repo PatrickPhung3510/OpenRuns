@@ -70,13 +70,13 @@
 }
 
 .navLinks a:hover,
-.navLinks, .logout-button:hover {
+.navLinks .logout-button:hover {
   color: var(--heading);
 }
 
 .navLinks a.nav-cta:hover {
   color: var(--on-accent);
-  background-color: var(--accent-hover) 
+  background-color: var(--accent-hover);
 }
 
 .logout-button {
