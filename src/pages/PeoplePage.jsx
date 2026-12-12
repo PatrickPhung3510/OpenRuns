@@ -17,7 +17,6 @@ export default function PeoplePage({ games, joinRequests, onAccept, onRemove }) 
   const { gameId } = useParams();
   const [showHostView, setShowHostView] = useState(false);
   const selectedGame = games.find((game) => game.id === gameId);
-
   if (!selectedGame) {
     return (
       <main className="game-details">
@@ -34,7 +33,25 @@ export default function PeoplePage({ games, joinRequests, onAccept, onRemove }) 
   const acceptedQueue = gameRequests.filter((request) => request.status === 'accepted' && request.listType === 'queue');
   const acceptedWaitlist = gameRequests.filter((request) => request.status === 'accepted' && request.listType === 'waitlist');
   const queueCount = selectedGame.players + acceptedQueue.length;
-  return (
+  const queueApplicants = acceptedQueue.map((request) => {return <Applicant key={request.id} request={request} />;});
+  const waitlistApplicants = acceptedWaitlist.map((request) => {return <Applicant key={request.id} request={request} />;});
+  const pendingApplicants = pending.map((request) => {
+    const listLabel = request.listType === 'waitlist' ? 'Waitlist' : 'Queue';
+    const isQueueFull =request.listType === 'queue' && queueCount >= selectedGame.maxPlayers;
+    return (
+    <article key={request.id}>
+      <Applicant request={request} />
+      <p>{listLabel} request</p>
+      <p>{request.note}</p>
+      <button type="button" onClick={() => {onAccept(request.id);}} disabled={isQueueFull}>
+        Accept
+      </button>
+      {' '}
+      <button type="button" onClick={() => {onRemove(request.id);}}>
+        Remove
+      </button>
+    </article>);});
+return (
     <main className="game-details">
       <Link to={`/queue/${selectedGame.id}`} className="back-link">Back to Game Detail</Link>
       <section className="details-intro">
@@ -42,44 +59,28 @@ export default function PeoplePage({ games, joinRequests, onAccept, onRemove }) 
         <p className="details-p">Sport: {selectedGame.sport} | Skill Level: {selectedGame.skillLevel} | Status: {getStatusLabel(selectedGame)}</p>
       </section>
       <label>
-  <input
-    type="checkbox"
-    checked={showHostView}
-    onChange={(event) => setShowHostView(event.target.checked)}
-  />
-  {' '}Host view (demo)
-  </label>
-  <div className="details-content">
-    <section className="details-card">
-      <h2>Queue ({queueCount}/{selectedGame.maxPlayers})</h2>
-      <PlayerList count={selectedGame.players} />
-      {acceptedQueue.map((request) => (<Applicant key={request.id} request={request} />))}
-    </section>
-    <section className="details-card">
-      <h2>Waitlist ({acceptedWaitlist.length})</h2>
-      {acceptedWaitlist.map((request) => (<Applicant key={request.id} request={request} />))}
-    </section>
-    {showHostView && (
-      <section className="details-card">
-        <h2>Pending Requests ({pending.length})</h2>
-        {pending.length === 0 && <p>No pending requests.</p>}
-        {pending.map((request) => (
-          <article key={request.id}>
-            <Applicant request={request} />
-            <p>{request.listType === 'waitlist' ? 'Waitlist' : 'Queue'} request</p>
-            <p>{request.note}</p>
-            <button type="button" onClick={() => onAccept(request.id)} disabled={request.listType === 'queue' &&queueCount >= selectedGame.maxPlayers}>
-            Accept
-            </button>
-            {' '}
-            <button type="button" onClick={() => onRemove(request.id)}>
-              Remove
-            </button>
-          </article>))}
-    </section>)}
-  </div>
-</main>
-  );
+        <input type="checkbox" checked={showHostView} onChange={(event) => setShowHostView(event.target.checked)}/>
+        {' '}Host view (demo)
+      </label>
+      <div className="details-content">
+        <section className="details-card">
+          <h2>Queue ({queueCount}/{selectedGame.maxPlayers})</h2>
+          <PlayerList count={selectedGame.players} />
+          {queueApplicants}
+        </section>
+        <section className="details-card">
+          <h2>Waitlist ({acceptedWaitlist.length})</h2>
+          {waitlistApplicants}
+        </section>
+        {showHostView && (
+          <section className="details-card">
+            <h2>Pending Requests ({pending.length})</h2>
+            {pending.length === 0 && <p>No pending requests.</p>}
+            {pendingApplicants}
+          </section>)}
+      </div>
+    </main>
+);
 }
 function Applicant({request}) {
   const { name, avatarUrl } = request.player;

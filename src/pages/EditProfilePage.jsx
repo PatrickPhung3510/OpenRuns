@@ -8,21 +8,18 @@ const SOCIAL_TAGS = ['Outgoing', 'Athletic', 'Easygoing', 'Competitive', 'Team P
 const SKILL_LEVELS = ['Beginner', 'Intermediate', 'Advanced'];
 
 function TagPicker({ title, options, selected, onToggle }) {
+  const tagButtons = options.map((tag) => {
+    return (
+      <button key={tag} type="button" className="profile-tag-button" aria-pressed={selected.includes(tag)} onClick={() => {onToggle(tag);}}>
+        {tag}
+      </button>
+    );
+  });
   return (
     <fieldset className="profile-tag-group">
       <legend>{title}</legend>
       <div className="profile-tag-options">
-        {options.map((tag) => (
-          <button
-            key={tag}
-            type="button"
-            className="profile-tag-button"
-            aria-pressed={selected.includes(tag)}
-            onClick={() => onToggle(tag)}
-          >
-            {tag}
-          </button>
-        ))}
+        {tagButtons}
       </div>
     </fieldset>
   );

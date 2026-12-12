@@ -2,14 +2,13 @@ import './ProfilePage.css';
 import { Link } from 'react-router';
 
 function ProfileTags({ title, tags, emptyMessage }) {
+  const tagItems = tags.map((tag) => {return <li key={tag}>{tag}</li>;});
   return (
     <section>
       <h2>{title}</h2>
       {tags.length > 0 ? (
         <ul className='sports-tag'>
-          {tags.map((tag) => (
-            <li key={tag}>{tag}</li>
-          ))}
+          {tags.map((tag) => (<li key={tag}>{tag}</li>))}
         </ul>
       ) : (<p>{emptyMessage}</p>
       )}

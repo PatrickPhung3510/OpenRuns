@@ -22,7 +22,6 @@ export default function HomePage({ games, profile }){
             date: formData.get('date'),
         });
     }
-
     const displayedGames = games.filter((game) => {
         const isAvailable = game.status !== 'closed';
         const matchesSport = filters.sports.length === 0 || filters.sports.includes(game.sport);
@@ -30,7 +29,17 @@ export default function HomePage({ games, profile }){
         const matchesDate = filters.date === '' || game.dateKey === filters.date;
         return isAvailable && matchesSport && matchesZip && matchesDate;
     });
-
+    const stepItems = HOW_IT_WORKS.map((step, index) => {
+           return (<HowItWorks key={step.title} number={index + 1} title={step.title} description={step.description} />
+          );});
+    const sportCheckboxes = sportOptions.map((sport) => {
+      return (
+      <label key={sport}>
+        <input type="checkbox" name="sport" value={sport} />
+        {' '}{sport}
+      </label>
+      );});
+    const gameCards = displayedGames.map((game) => {return <GameCard key={game.id} game={game} profile={profile} />;});
     return (
     <main>
       <section className="homepage-intro">
@@ -46,9 +55,7 @@ export default function HomePage({ games, profile }){
       <section className="how-it-works">
         <h2>How It Works</h2>
         <ol className="steps">
-          {HOW_IT_WORKS.map((step, index) => (
-            <HowItWorks key={step.title} number={index + 1} title={step.title} description={step.description} />
-          ))}
+          {stepItems}
         </ol>
       </section>
       <section className="game-search" id="search">
@@ -61,10 +68,7 @@ export default function HomePage({ games, profile }){
                       <summary className="sport-toggle">Select Sports</summary>
                       <fieldset className="sport-filter">
                         <legend>Sport</legend>
-                        {sportOptions.map((sport) => (
-                          <label key={sport}>
-                            <input type="checkbox" name="sport" value={sport} /> {sport}
-                          </label>))}
+                        {sportCheckboxes}
                       </fieldset>
                     </details>
                 </div>
@@ -97,13 +101,7 @@ export default function HomePage({ games, profile }){
           <h2>Available Games</h2>
           <div className="game-list">
             {displayedGames.length === 0 && <p>No games match your search.</p>}
-            {displayedGames.map((game) => (
-              <GameCard 
-                key={game.id} 
-                game={game} 
-                profile={profile} 
-              />))
-            }
+            {gameCards}
           </div>
         </section>
       </div>
