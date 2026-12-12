@@ -11,16 +11,28 @@ const HOW_IT_WORKS = [
 ];
 
 export default function HomePage({ games, profile }){
-    const [filters, setFilters] = useState({ sports: [], zip: '', date: '' });
-    const sportOptions = [...new Set(games.map((game) => game.sport))];
+    const [searchDraft, setSearchDraft] = useState({sports: [], zip: '', date: '', });
+    const [filters, setFilters] = useState({sports: [], zip: '', date: '',});
+    const sportOptions = [];
+    for (const game of games) {
+      if (!sportOptions.includes(game.sport)) {
+        sportOptions.push(game.sport);
+      }
+    }
+    function handleSearchFieldChange(event) {
+      const { name, value } = event.target;
+      setSearchDraft((current) => {return { ...current, [name]: value };});
+    }
+    function handleSportChange(event) {
+      const { checked, value } = event.target;
+      setSearchDraft((current) => {
+        const sports = checked? [...current.sports, value]: current.sports.filter((sport) => {return sport !== value;});
+        return { ...current, sports };
+      });
+    }
     function handleSearch(event) {
-        event.preventDefault();
-        const formData = new FormData(event.currentTarget);
-        setFilters({
-            sports: formData.getAll('sport'),
-            zip: formData.get('zip'),
-            date: formData.get('date'),
-        });
+      event.preventDefault();
+      setFilters(searchDraft);
     }
     const displayedGames = games.filter((game) => {
         const isAvailable = game.status !== 'closed';
@@ -35,7 +47,7 @@ export default function HomePage({ games, profile }){
     const sportCheckboxes = sportOptions.map((sport) => {
       return (
       <label key={sport}>
-        <input type="checkbox" name="sport" value={sport} />
+        <input type="checkbox" name="sport" value={sport} checked={searchDraft.sports.includes(sport)} onChange={handleSportChange}/>
         {' '}{sport}
       </label>
       );});
@@ -80,11 +92,20 @@ export default function HomePage({ games, profile }){
                     type="text"
                     inputMode="numeric"
                     maxLength={5}
-                    placeholder="Enter ZIP code"/>
+                    placeholder="Enter ZIP code"
+                    value={searchDraft.zip}
+                    onChange={handleSearchFieldChange}
+                    />
                 </div>
                 <div className="search-field">
                     <label htmlFor="search-date">Date</label>
-                     <input id="search-date" name="date" type="date" />
+                     <input 
+                     id="search-date" 
+                     name="date" 
+                     type="date" 
+                     value={searchDraft.date}
+                     onChange={handleSearchFieldChange}
+                     />
                 </div>
             </div>
     <button type="submit">Search</button>
