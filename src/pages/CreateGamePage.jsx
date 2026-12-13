@@ -3,7 +3,7 @@ import { useNavigate, Link } from 'react-router';
 import { ref, push } from 'firebase/database';
 import { db } from '../firebase.js';
 import './CreateGamePage.css';
-const CITIES = [
+  const CITIES = [
   { name: 'Seattle, WA'},
   { name: 'Bellevue, WA'},
   { name: 'Sammamish, WA'},
