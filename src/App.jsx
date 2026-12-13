@@ -165,7 +165,7 @@ export default function App() {
         <Route
           path="/queue/:gameId"
           element={
-            <QueuePage games={games} joinRequests={joinRequests} onRequestJoin={submitJoinRequest} />
+            <QueuePage games={games} user={user} joinRequests={joinRequests} onRequestJoin={submitJoinRequest} />
           }
         />
         <Route
