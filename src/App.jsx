@@ -166,7 +166,10 @@ export default function App() {
   if (authLoading || !gamesLoaded) {
     return <p>Loading...</p>;
   }
-
+  function promoteWaitlistPlayer(gameId, requestId) {
+    const listTypeRef = ref(db, `games/${gameId}/requests/${requestId}/listType`);
+    return set(listTypeRef, 'queue');
+  }
   return (
     <BrowserRouter>
       <Navbar isLoggedIn={Boolean(user)} />
@@ -194,6 +197,7 @@ export default function App() {
               user={user}
               onAccept={acceptJoinRequest}
               onRemove={removeJoinRequest}
+              onPromote={promoteWaitlistPlayer}
             />
           }
         />

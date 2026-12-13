@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link, useParams } from 'react-router';
 import PlayerRoster from '../components/PlayerRoster.jsx';
 import './QueuePage.css';
@@ -12,9 +13,11 @@ function getStatusLabel(game) {
   return 'Open';
 }
 
-export default function PeoplePage({ games, user, onAccept, onRemove }) {
+export default function PeoplePage({ games, user, onAccept, onRemove, onPromote }) {
   const { gameId } = useParams();
   const selectedGame = games.find((game) => game.id === gameId);
+  const [promotingId, setPromotingId] = useState(null);
+  const [promotionError, setPromotionError] = useState('');
   if (!selectedGame) {
     return (
       <main className="game-details">
@@ -38,11 +41,46 @@ export default function PeoplePage({ games, user, onAccept, onRemove }) {
       window.alert('Something went wrong. Please try again.');
     }
   }
-
   const pending = gameRequests.filter((request) => request.status === 'pending');
   const acceptedWaitlist = gameRequests.filter((request) => request.status === 'accepted' && request.listType === 'waitlist');
   const queueCount = selectedGame.players;
-  const waitlistApplicants = acceptedWaitlist.map((request) => {return <Applicant key={request.id} request={request} />;});
+  const canPromote = isHost && selectedGame.status !== 'closed' && queueCount < selectedGame.maxPlayers;
+  function handlePromote(requestId) {
+    if (!canPromote || promotingId !== null) {
+      return;
+    }
+    setPromotionError('');
+    setPromotingId(requestId);
+    onPromote(gameId, requestId)
+    .then(() => {
+      setPromotingId(null);
+    })
+    .catch((error) => {
+      console.error(error);
+      setPromotionError('Could not move the player to the queue.');
+      setPromotingId(null);
+    });
+  }
+  const waitlistApplicants = acceptedWaitlist.map((request) => {
+    let buttonText = 'Move to Queue';
+    if (promotingId === request.id) {
+      buttonText = 'Moving...';
+    }
+    return (
+    <article key={request.id}>
+      <Applicant request={request} />
+      {isHost && (
+        <button
+          type="button"
+          onClick={() => { handlePromote(request.id); }}
+          disabled={!canPromote || promotingId !== null}
+        >
+          {buttonText}
+        </button>
+      )}
+    </article>
+    );
+  });
   const pendingApplicants = pending.map((request) => {
     const listLabel = request.listType === 'waitlist' ? 'Waitlist' : 'Queue';
     const isQueueFull =request.listType === 'queue' && queueCount >= selectedGame.maxPlayers;
@@ -75,6 +113,7 @@ return (
         <section className="details-card">
           <h2>Waitlist ({acceptedWaitlist.length})</h2>
           {waitlistApplicants}
+          {promotionError && <p role="alert">{promotionError}</p>}
         </section>
         {isHost && (
           <section className="details-card">
