@@ -4,14 +4,31 @@ import { ref, push } from 'firebase/database';
 import { db } from '../firebase.js';
 import './CreateGamePage.css';
 const CITIES = [
-  { name: 'Seattle, WA', latitude: 47.6062, longitude: -122.3321 },
-  { name: 'Bellevue, WA', latitude: 47.6101, longitude: -122.2015 },
-  { name: 'Sammamish, WA', latitude: 47.6163, longitude: -122.0356 },
-  { name: 'Kirkland, WA', latitude: 47.6815, longitude: -122.2087 },
-  { name: 'Issaquah, WA', latitude: 47.5301, longitude: -122.0326 },
+  { name: 'Seattle, WA'},
+  { name: 'Bellevue, WA'},
+  { name: 'Sammamish, WA'},
+  { name: 'Kirkland, WA'},
+  { name: 'Issaquah, WA'},
 ];
-async function findCoordinates() {
-  const url = `https://nominatim.openstreetmap.org/search?q=${query}&countrycodes=us&format=jsonv2&limit=1`;
+function findCoordinates(location, zipcode) {
+  const address = encodeURIComponent(`${location}, ${zipcode}`);
+  const url = `https://nominatim.openstreetmap.org/search?q=${address}&countrycodes=us&format=jsonv2&limit=1`;
+  return fetch(url)
+    .then((response) => {
+      if (!response.ok) {
+        throw new Error('Could not look up the location.');
+      }
+      return response.json();
+    })
+    .then((results) => {
+      if (results.length === 0) {
+        return null;
+      }
+      return {
+        latitude: Number(results[0].lat),
+        longitude: Number(results[0].lon),
+      };
+    });
 }
 export default function CreateGamePage({ user }) {
   const navigate = useNavigate();
@@ -33,23 +50,17 @@ export default function CreateGamePage({ user }) {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    if (!user) {
-      return;
-    }
+  function handleSubmit(event) {
+    event.preventDefault();
+    if (!user) { return; }
     setError('');
     setSubmitting(true);
-    const selectedCity = CITIES.find((city) => city.name === form.city);
-
     const newGame = {
       title: `${form.sport} at ${form.location.trim()}`,
       sport: form.sport,
       skillLevel: form.skillLevel,
       location: `${form.location.trim()}, ${form.city}`,
       city: form.city,
-      latitude: selectedCity.latitude,
-      longitude: selectedCity.longitude,
       zipcode: form.zipcode.trim(),
       date: form.date,
       time: form.time,
@@ -60,16 +71,33 @@ export default function CreateGamePage({ user }) {
       hostName: user.displayName || 'Host',
       createdAt: Date.now(),
     };
-
-    try {
-      const newGameRef = await push(ref(db, 'games'), newGame);
-      navigate(`/queue/${newGameRef.key}`);
-    } catch (err) {
-      console.error(err);
-      setError('Could not publish the game. Please try again.');
+    findCoordinates(newGame.location, newGame.zipcode).then((coordinates) => {
+      if (!coordinates) {
+        setError('Location not found. Check the ZIP code or enter a street address.');
+        setSubmitting(false);
+        return;
+      }
+      const gameToPublish = {
+        ...newGame,
+        latitude: coordinates.latitude,
+        longitude: coordinates.longitude,
+      };
+      return push(ref(db, 'games'), gameToPublish)
+        .then((newGameRef) => {
+          navigate(`/queue/${newGameRef.key}`);
+        })
+        .catch((error) => {
+          console.error(error);
+          setError('Could not publish the game. Please try again.');
+          setSubmitting(false);
+        });
+    })
+    .catch((error) => {
+      console.error(error);
+      setError('Could not look up the location. Please try again.');
       setSubmitting(false);
-    }
-  };
+    });
+  }
 
   if (!user) {
     return (
