@@ -115,7 +115,7 @@ export default function HomePage({ games, profile }){
       <div className="game-content">
         <section className="game-map">
           <h2>Available Games on the Map</h2>
-          <GameMap/>
+          <GameMap games={displayedGames} />
         </section>
         <section className="available-games">
           <h2>Available Games</h2>

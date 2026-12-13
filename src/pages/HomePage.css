@@ -167,7 +167,34 @@
   border-radius: 16px;
   border: 1px solid var(--border);
 }
+.game-map-pin {
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 1px solid #334155;
+  border-radius: 50%;
+  background-color: #ffffff;
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+.game-map-canvas .maplibregl-popup-content {
+  color: #0b1220;
+}
+.game-map-popup {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-right: 0.75rem;
+}
 
+.game-map-details-link {
+  display: inline-block;
+  padding: 0.125rem 0.375rem;
+  border-radius: 0.25rem;
+  background-color: #0b1220;
+  color: #ffffff;
+  text-decoration: none;
+}
 @media (min-width: 768px) {
   .steps { flex-direction: row; }
   .step { flex: 1; }
