@@ -3,6 +3,13 @@ import { useNavigate, Link } from 'react-router';
 import { ref, push } from 'firebase/database';
 import { db } from '../firebase.js';
 import './CreateGamePage.css';
+const CITIES = [
+  { name: 'Seattle, WA', latitude: 47.6062, longitude: -122.3321 },
+  { name: 'Bellevue, WA', latitude: 47.6101, longitude: -122.2015 },
+  { name: 'Sammamish, WA', latitude: 47.6163, longitude: -122.0356 },
+  { name: 'Kirkland, WA', latitude: 47.6815, longitude: -122.2087 },
+  { name: 'Issaquah, WA', latitude: 47.5301, longitude: -122.0326 },
+];
 
 export default function CreateGamePage({ user }) {
   const navigate = useNavigate();
@@ -12,6 +19,7 @@ export default function CreateGamePage({ user }) {
     sport: '',
     skillLevel: '',
     location: '',
+    city: '',
     zipcode: '',
     date: '',
     time: '',
@@ -30,12 +38,16 @@ export default function CreateGamePage({ user }) {
     }
     setError('');
     setSubmitting(true);
+    const selectedCity = CITIES.find((city) => city.name === form.city);
 
     const newGame = {
       title: `${form.sport} at ${form.location.trim()}`,
       sport: form.sport,
       skillLevel: form.skillLevel,
-      location: form.location.trim(),
+      location: `${form.location.trim()}, ${form.city}`,
+      city: form.city,
+      latitude: selectedCity.latitude,
+      longitude: selectedCity.longitude,
       zipcode: form.zipcode.trim(),
       date: form.date,
       time: form.time,
@@ -109,14 +121,28 @@ export default function CreateGamePage({ user }) {
               <option value="Advanced">Advanced</option>
             </select>
 
+            <label htmlFor="city-select">City</label>
+            <select
+              name="city"
+              id="city-select"
+              value={form.city}
+              onChange={handleChange}
+              required
+            >
+              <option value="" disabled>Select a city</option>
+              {CITIES.map((city) => (
+                <option key={city.name} value={city.name}>{city.name}</option>
+              ))}
+            </select>
+
             <div className="location-row">
               <div className="location-field">
-                <label htmlFor="location">Location</label>
+                <label htmlFor="location">Park or Court</label>
                 <input
                   type="text"
                   name="location"
                   id="location"
-                  placeholder="Enter Location"
+                  placeholder="e.g. Green Lake Park"
                   value={form.location}
                   onChange={handleChange}
                   required
