@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router';
 import { onAuthStateChanged } from 'firebase/auth';
-import { ref, onValue, set } from 'firebase/database';
+import { ref, onValue, set, remove } from 'firebase/database';
 import { auth, db } from './firebase.js';
 import Navbar from './components/Navbar.jsx';
 import Footer from './components/Footer.jsx';
@@ -27,16 +27,29 @@ const EMPTY_PROFILE = {
 function normalizeGame(id, raw) {
   const start = new Date(`${raw.date}T${raw.time || '00:00'}`);
 
+  const savedRequests = raw.requests || {};
+  const requests = Object.keys(savedRequests).map((requestId) => ({
+    ...savedRequests[requestId],
+    id: requestId,
+    gameId: id,
+  }));
+  const acceptedPlayers = requests.filter(
+    (request) => request.status === 'accepted' && request.listType === 'queue'
+  ).length;
+  const players = (raw.players || 0) + acceptedPlayers;
+
   let status = 'open';
   if (start < new Date()) {
     status = 'closed';
-  } else if (raw.players >= raw.maxPlayers) {
+  } else if (players >= raw.maxPlayers) {
     status = 'full';
   }
 
   return {
     ...raw,
     id,
+    requests,
+    players,
     dateKey: raw.date,
     date: start.toLocaleString('en-US', {
       weekday: 'long',
@@ -53,7 +66,9 @@ export default function App() {
   const [user, setUser] = useState(null);
   const [authLoading, setAuthLoading] = useState(true);
   const [profile, setProfile] = useState(EMPTY_PROFILE);
-  const [joinRequests, setJoinRequests] = useState([]);
+
+  // const [joinRequests, setJoinRequests] = useState([]);
+
   const [games, setGames] = useState([]);
   const [gamesLoaded, setGamesLoaded] = useState(false);
 
@@ -120,29 +135,32 @@ export default function App() {
   }
 
   function submitJoinRequest(gameId, note, listType) {
+    if (!user) {
+      return Promise.reject(new Error('You must be logged in to join a game.'));
+    }
     const request = {
-      id: crypto.randomUUID(),
-      gameId,
-      player: { ...profile },
+      playerId: user.uid,
+      player: {
+        name: profile.name || user.displayName || 'Player',
+        avatarUrl: profile.avatarUrl || '',
+        sports: profile.sports,
+        skillLevels: profile.skillLevels,
+        socialTags: profile.socialTags,
+      },
       note,
       listType,
       status: 'pending',
+      createdAt: Date.now(),
     };
-    setJoinRequests((current) => [...current, request]);
+    return set(ref(db, `games/${gameId}/requests/${user.uid}`), request);
   }
 
-  function acceptJoinRequest(requestId) {
-    setJoinRequests((current) =>
-      current.map((request) =>
-        request.id === requestId ? { ...request, status: 'accepted' } : request
-      )
-    );
+  function acceptJoinRequest(gameId, requestId) {
+    return set(ref(db, `games/${gameId}/requests/${requestId}/status`), 'accepted');
   }
 
-  function removeJoinRequest(requestId) {
-    setJoinRequests((current) =>
-      current.filter((request) => request.id !== requestId)
-    );
+  function removeJoinRequest(gameId, requestId) {
+    return remove(ref(db, `games/${gameId}/requests/${requestId}`));
   }
 
   if (authLoading || !gamesLoaded) {
@@ -165,7 +183,7 @@ export default function App() {
         <Route
           path="/queue/:gameId"
           element={
-            <QueuePage games={games} user={user} joinRequests={joinRequests} onRequestJoin={submitJoinRequest} />
+            <QueuePage games={games} user={user} onRequestJoin={submitJoinRequest} onRemoveRequest={removeJoinRequest} />
           }
         />
         <Route
@@ -173,7 +191,7 @@ export default function App() {
           element={
             <PeoplePage
               games={games}
-              joinRequests={joinRequests}
+              user={user}
               onAccept={acceptJoinRequest}
               onRemove={removeJoinRequest}
             />
@@ -181,7 +199,7 @@ export default function App() {
         />
         <Route
           path="/queue/:gameId/players/:requestId"
-          element={<PlayerProfilePage joinRequests={joinRequests} />}
+          element={<PlayerProfilePage games={games} />}
         />
       </Routes>
       <Footer />

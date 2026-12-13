@@ -21,13 +21,15 @@ function DetailRow({ label, value }) {
   return <p><strong>{label}:</strong> {value}</p>;
 }
 
-export default function QueuePage({ games, user, joinRequests, onRequestJoin }) {
+export default function QueuePage({ games, user, onRequestJoin, onRemoveRequest }) {
   const { gameId } = useParams();
   const [note, setNote]=useState('');
   const selectedGame = games.find((game) => game.id === gameId);
   const navigate = useNavigate();
   const [deleting, setDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState('');
+  const [joinError, setJoinError] = useState('');
+  const [joinBusy, setJoinBusy] = useState(false);
 
   if (!selectedGame) {
     return (
@@ -46,16 +48,38 @@ export default function QueuePage({ games, user, joinRequests, onRequestJoin }) 
   const statusLabel = getStatusLabel(selectedGame, playerCount);
   const spotsLeft = selectedGame.maxPlayers - playerCount;
   const isFull = spotsLeft <= 0;
-  const currentRequest = joinRequests.find((request) => request.gameId === gameId);
+  const currentRequest = user
+    ? selectedGame.requests.find((request) => request.id === user.uid)
+    : undefined;
 
-  function handleJoinSubmit(event){
+  async function handleJoinSubmit(event) {
     event.preventDefault();
-    const message=note.trim();
-    if(!message||currentRequest){
-      return ;
+    const message = note.trim();
+    if (!message || currentRequest) {
+      return;
     }
-    onRequestJoin(gameId, message, isFull ? 'waitlist' : 'queue');
-    setNote('');
+    setJoinError('');
+    setJoinBusy(true);
+    try {
+      await onRequestJoin(gameId, message, isFull ? 'waitlist' : 'queue');
+      setNote('');
+    } catch (err) {
+      console.error(err);
+      setJoinError('Could not send your request. Please try again.');
+    }
+    setJoinBusy(false);
+  }
+
+  async function handleLeave() {
+    setJoinError('');
+    setJoinBusy(true);
+    try {
+      await onRemoveRequest(gameId, user.uid);
+    } catch (err) {
+      console.error(err);
+      setJoinError('Could not update your request. Please try again.');
+    }
+    setJoinBusy(false);
   }
 
   const isHost = Boolean(user) && selectedGame.hostId === user.uid;
@@ -80,23 +104,46 @@ export default function QueuePage({ games, user, joinRequests, onRequestJoin }) 
   }
 
   let joinActions = <p>This game has already happened.</p>;
+
   if (!isClosed) {
-  if (currentRequest) {
-    const listLabel = currentRequest.listType === 'waitlist'? 'Waitlist': 'Queue';
-    const message = currentRequest.status === 'accepted' ? `${listLabel} request accepted.`: `${listLabel} request submitted. Waiting for the host to review.`;
-    joinActions = <p role="status">{message}</p>;
-  } else {
-    joinActions = (
-      <form className="join-form" onSubmit={handleJoinSubmit}>
-        <div className="join-note-field">
-          <label htmlFor="join-note">Note to the host</label>
-          <textarea id="join-note" value={note} onChange={(event) => setNote(event.target.value)} rows={2} required/>
+    if (!user) {
+      joinActions = (
+        <p><Link to="/login">Log in</Link> to request to join this game.</p>
+      );
+    } else if (isHost) {
+      joinActions = (
+        <p>
+          You're hosting this game.{' '}
+          <Link to={`/queue/${gameId}/players`}>Review join requests</Link>
+        </p>
+      );
+    } else if (currentRequest) {
+      const listLabel = currentRequest.listType === 'waitlist' ? 'Waitlist' : 'Queue';
+      const isAccepted = currentRequest.status === 'accepted';
+      const message = isAccepted
+        ? `You're in the ${listLabel.toLowerCase()}!`
+        : `${listLabel} request sent. Waiting for the host to review.`;
+      joinActions = (
+        <div>
+          <p role="status">{message}</p>
+          <button type="button" className="join-button" onClick={handleLeave} disabled={joinBusy}>
+            {isAccepted ? `Leave ${listLabel}` : 'Cancel Request'}
+          </button>
         </div>
-        <button type="submit" className="join-button">
-          {isFull ? 'Request to Join Waitlist' : 'Request to Join Queue'}
-        </button>
-      </form>);
-  }
+      );
+    } else {
+      joinActions = (
+        <form className="join-form" onSubmit={handleJoinSubmit}>
+          <div className="join-note-field">
+            <label htmlFor="join-note">Note to the host</label>
+            <textarea id="join-note" value={note} onChange={(event) => setNote(event.target.value)} rows={2} required />
+          </div>
+          <button type="submit" className="join-button" disabled={joinBusy}>
+            {isFull ? 'Request to Join Waitlist' : 'Request to Join Queue'}
+          </button>
+        </form>
+      );
+    }
   }
   
 
@@ -138,6 +185,7 @@ export default function QueuePage({ games, user, joinRequests, onRequestJoin }) 
           <PlayerList count={Math.min(playerCount, SHOW_AVATARS)} />
           <Link to={`/queue/${selectedGame.id}/players`} className="view-players">View All Players</Link>
           {joinActions}
+          {joinError && <p role="alert">{joinError}</p>}
         </section>
       </div>
     </main>

@@ -1,5 +1,4 @@
 import { Link, useParams } from 'react-router';
-import { useState } from 'react';
 import PlayerList from '../components/PlayerList.jsx';
 import './QueuePage.css';
 
@@ -13,9 +12,8 @@ function getStatusLabel(game) {
   return 'Open';
 }
 
-export default function PeoplePage({ games, joinRequests, onAccept, onRemove }) {
+export default function PeoplePage({ games, user, onAccept, onRemove }) {
   const { gameId } = useParams();
-  const [showHostView, setShowHostView] = useState(false);
   const selectedGame = games.find((game) => game.id === gameId);
   if (!selectedGame) {
     return (
@@ -28,11 +26,23 @@ export default function PeoplePage({ games, joinRequests, onAccept, onRemove }) 
       </main>
     );
   }
-  const gameRequests = joinRequests.filter((request) => request.gameId === gameId);
+  
+  const isHost = Boolean(user) && selectedGame.hostId === user.uid;
+  const gameRequests = selectedGame.requests;
+
+  async function handleAction(action, requestId) {
+    try {
+      await action(gameId, requestId);
+    } catch (err) {
+      console.error(err);
+      window.alert('Something went wrong. Please try again.');
+    }
+  }
+
   const pending = gameRequests.filter((request) => request.status === 'pending');
   const acceptedQueue = gameRequests.filter((request) => request.status === 'accepted' && request.listType === 'queue');
   const acceptedWaitlist = gameRequests.filter((request) => request.status === 'accepted' && request.listType === 'waitlist');
-  const queueCount = selectedGame.players + acceptedQueue.length;
+  const queueCount = selectedGame.players;
   const queueApplicants = acceptedQueue.map((request) => {return <Applicant key={request.id} request={request} />;});
   const waitlistApplicants = acceptedWaitlist.map((request) => {return <Applicant key={request.id} request={request} />;});
   const pendingApplicants = pending.map((request) => {
@@ -43,11 +53,11 @@ export default function PeoplePage({ games, joinRequests, onAccept, onRemove }) 
       <Applicant request={request} />
       <p>{listLabel} request</p>
       <p>{request.note}</p>
-      <button type="button" onClick={() => {onAccept(request.id);}} disabled={isQueueFull}>
+      <button type="button" onClick={() => handleAction(onAccept, request.id)} disabled={isQueueFull}>
         Accept
       </button>
       {' '}
-      <button type="button" onClick={() => {onRemove(request.id);}}>
+      <button type="button" onClick={() => handleAction(onRemove, request.id)}>
         Remove
       </button>
     </article>);});
@@ -58,21 +68,18 @@ return (
         <h1>{selectedGame.title}</h1>
         <p className="details-p">Sport: {selectedGame.sport} | Skill Level: {selectedGame.skillLevel} | Status: {getStatusLabel(selectedGame)}</p>
       </section>
-      <label>
-        <input type="checkbox" checked={showHostView} onChange={(event) => setShowHostView(event.target.checked)}/>
-        {' '}Host view (demo)
-      </label>
+      
       <div className="details-content">
         <section className="details-card">
           <h2>Queue ({queueCount}/{selectedGame.maxPlayers})</h2>
-          <PlayerList count={selectedGame.players} />
+          <PlayerList count={selectedGame.players - acceptedQueue.length} />
           {queueApplicants}
         </section>
         <section className="details-card">
           <h2>Waitlist ({acceptedWaitlist.length})</h2>
           {waitlistApplicants}
         </section>
-        {showHostView && (
+        {isHost && (
           <section className="details-card">
             <h2>Pending Requests ({pending.length})</h2>
             {pending.length === 0 && <p>No pending requests.</p>}
