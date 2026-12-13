@@ -10,7 +10,9 @@ const CITIES = [
   { name: 'Kirkland, WA', latitude: 47.6815, longitude: -122.2087 },
   { name: 'Issaquah, WA', latitude: 47.5301, longitude: -122.0326 },
 ];
-
+async function findCoordinates() {
+  const url = `https://nominatim.openstreetmap.org/search?q=${query}&countrycodes=us&format=jsonv2&limit=1`;
+}
 export default function CreateGamePage({ user }) {
   const navigate = useNavigate();
   const [error, setError] = useState('');
