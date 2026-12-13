@@ -83,6 +83,10 @@ export default function CreateGamePage({ user }) {
     );
   }
 
+  const cityOptions = CITIES.map((city) => {
+    return <option key={city.name} value={city.name}>{city.name}</option>;
+  });
+
   return (
     <main>
       <section className="game-search">
@@ -130,9 +134,7 @@ export default function CreateGamePage({ user }) {
               required
             >
               <option value="" disabled>Select a city</option>
-              {CITIES.map((city) => (
-                <option key={city.name} value={city.name}>{city.name}</option>
-              ))}
+              {cityOptions}
             </select>
 
             <div className="location-row">
