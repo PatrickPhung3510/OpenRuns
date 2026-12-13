@@ -1,5 +1,5 @@
 import { Link, useParams } from 'react-router';
-import PlayerList from '../components/PlayerList.jsx';
+import PlayerRoster from '../components/PlayerRoster.jsx';
 import './QueuePage.css';
 
 function getStatusLabel(game) {
@@ -40,10 +40,8 @@ export default function PeoplePage({ games, user, onAccept, onRemove }) {
   }
 
   const pending = gameRequests.filter((request) => request.status === 'pending');
-  const acceptedQueue = gameRequests.filter((request) => request.status === 'accepted' && request.listType === 'queue');
   const acceptedWaitlist = gameRequests.filter((request) => request.status === 'accepted' && request.listType === 'waitlist');
   const queueCount = selectedGame.players;
-  const queueApplicants = acceptedQueue.map((request) => {return <Applicant key={request.id} request={request} />;});
   const waitlistApplicants = acceptedWaitlist.map((request) => {return <Applicant key={request.id} request={request} />;});
   const pendingApplicants = pending.map((request) => {
     const listLabel = request.listType === 'waitlist' ? 'Waitlist' : 'Queue';
@@ -72,8 +70,7 @@ return (
       <div className="details-content">
         <section className="details-card">
           <h2>Queue ({queueCount}/{selectedGame.maxPlayers})</h2>
-          <PlayerList count={selectedGame.players - acceptedQueue.length} />
-          {queueApplicants}
+          <PlayerRoster game={selectedGame} />
         </section>
         <section className="details-card">
           <h2>Waitlist ({acceptedWaitlist.length})</h2>

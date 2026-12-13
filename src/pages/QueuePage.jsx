@@ -2,10 +2,8 @@ import { useState } from 'react';
 import { Link, useParams, useNavigate } from 'react-router';
 import { ref, remove } from 'firebase/database';
 import { db } from '../firebase.js';
-import PlayerList from '../components/PlayerList.jsx';
+import PlayerRoster from '../components/PlayerRoster.jsx';
 import './QueuePage.css';
-
-const SHOW_AVATARS = 6;
 
 function getStatusLabel(game, playerCount) {
   if (game.status === 'closed') {
@@ -182,7 +180,7 @@ export default function QueuePage({ games, user, onRequestJoin, onRemoveRequest 
         <section className="details-card">
           <h2>Players</h2>
           <h3>Queue ({playerCount}/{selectedGame.maxPlayers})</h3>
-          <PlayerList count={Math.min(playerCount, SHOW_AVATARS)} />
+          <PlayerRoster game={selectedGame} />
           <Link to={`/queue/${selectedGame.id}/players`} className="view-players">View All Players</Link>
           {joinActions}
           {joinError && <p role="alert">{joinError}</p>}
