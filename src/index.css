@@ -95,6 +95,8 @@ footer p { margin: 0.25rem 0; }
 /* Shared: game card (home, my-games) */
 .game-card {
   position: relative;
+  display: flex;
+  flex-direction: column;
   background-color: var(--surface);
   padding: 1.25rem;
   border: 1px solid var(--border);
@@ -104,16 +106,23 @@ footer p { margin: 0.25rem 0; }
 .game-card h3 { font-size: 1.25rem; margin-top: 1rem; }
 .game-card p { margin: 0.4rem 0; color: var(--text-muted); }
 .game-card-details {
+  display: inline-block;
+  align-self: flex-start;
+  margin-top: auto;
   color: var(--on-accent);
   background-color: var(--accent);
   border: none;
   font-weight: 700;
   padding: 0.7rem 1.4rem;
-  margin-top: 1rem;
   border-radius: 999px;
   cursor: pointer;
   text-decoration: none;
 }
+
+.game-card .profile-match {
+  margin-bottom: 1.25rem;
+}
+
 .game-card-details:hover { background-color: var(--accent-hover); }
 
 .status-tag {
