@@ -14,6 +14,7 @@ import EditProfilePage from './pages/EditProfilePage.jsx';
 import QueuePage from './pages/QueuePage.jsx';
 import PeoplePage from './pages/PeoplePage.jsx';
 import PlayerProfilePage from './pages/PlayerProfilePage.jsx';
+import RequireLogin from './components/RequireLogin.jsx';
 // import { getDatabase, ref, set as firebaseSet } from 'firebase/database';
 
 const EMPTY_PROFILE = {
@@ -175,18 +176,64 @@ export default function App() {
       <Navbar isLoggedIn={Boolean(user)} />
       <Routes>
         <Route path="/" element={<HomePage games={games} profile={profile} />} />
-        <Route path="/my-games" element={<MyGamePage games={games} profile={profile} />} />
-        <Route path="/create-game" element={<CreateGamePage user={user} />} />
-        <Route path="/profile" element={<ProfilePage profile={profile} />} />
+        <Route
+          path="/my-games"
+          element={
+            <RequireLogin
+              user={user}
+              title="Log in to see your games"
+              message="You need an account to see your games."
+            >
+              <MyGamePage games={games} profile={profile} />
+            </RequireLogin>
+          }
+        />
+        <Route
+          path="/create-game"
+          element={
+            <RequireLogin
+              user={user}
+              title="Log in to host a game"
+              message="You need an account to create a pickup game."
+            >
+              <CreateGamePage user={user} />
+            </RequireLogin>
+          }
+        />
+        <Route
+          path="/profile"
+          element={
+            <RequireLogin
+              user={user}
+              title="Log in to view your profile"
+              message="You need an account to see your profile."
+            >
+              <ProfilePage profile={profile} />
+            </RequireLogin>
+          }
+        />
         <Route
           path="/profile/edit"
-          element={<EditProfilePage profile={profile} onSave={saveProfile} />}
+          element={
+            <RequireLogin
+              user={user}
+              title="Log in to edit your profile"
+              message="You need an account to edit your profile."
+            >
+              <EditProfilePage profile={profile} onSave={saveProfile} />
+            </RequireLogin>
+          }
         />
         <Route path="/login" element={<LoginPage />} />
         <Route
           path="/queue/:gameId"
           element={
-            <QueuePage games={games} user={user} onRequestJoin={submitJoinRequest} onRemoveRequest={removeJoinRequest} />
+            <QueuePage
+              games={games}
+              user={user}
+              onRequestJoin={submitJoinRequest}
+              onRemoveRequest={removeJoinRequest}
+            />
           }
         />
         <Route

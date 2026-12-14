@@ -165,3 +165,19 @@ footer p { margin: 0.25rem 0; }
   color: var(--text);
   text-decoration: underline;
 }
+
+.login-prompt {
+  max-width: 1080px;
+  margin: 2rem auto;
+  padding: 2rem 3rem;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  text-align: center;
+}
+
+.login-prompt h1 {
+  font-size: 2rem;
+  text-align: center;
+  text-transform: uppercase;
+}
