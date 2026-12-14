@@ -55,7 +55,7 @@ export default function LoginPage() {
         <p>Log in to join games, or create an account to get started.</p>
       </section>
 
-      {error && <p role="alert">{error}</p>}
+      {error && <p role="alert" className="auth-error">{error}</p>}
 
       <div className="auth-content">
         <section className="form-container auth-card">
