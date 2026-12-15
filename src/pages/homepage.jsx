@@ -35,6 +35,12 @@ export default function HomePage({ games, profile }){
       event.preventDefault();
       setFilters(searchDraft);
     }
+    function handleClearFilters() {
+      const empty = { sports: [], zip: '', date: '' };
+      setSearchDraft(empty);
+      setFilters(empty);
+    }
+    const hasFilters = filters.sports.length > 0 || filters.zip !== '' || filters.date !== '';
     const displayedGames = games.filter((game) => {
         const isAvailable = game.status !== 'closed';
         const matchesSport = filters.sports.length === 0 || filters.sports.includes(game.sport);
@@ -118,7 +124,15 @@ export default function HomePage({ games, profile }){
           <GameMap games={displayedGames} />
         </section>
         <section className="available-games">
-          <h2>Available Games</h2>
+          <header className="filter-results-header">
+            <h2>Available Games</h2>
+            <output className="filter-results-count" htmlFor="search-zip search-date">
+              <strong>{displayedGames.length} of {games.length}</strong>
+            </output>
+            <button type="button" className="clear-filters" onClick={handleClearFilters} disabled={!hasFilters}>
+              Clear filters
+            </button>
+          </header>
           <div className="game-list">
             {displayedGames.length === 0 && <p>No games match your search.</p>}
             {gameCards}
