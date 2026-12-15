@@ -39,8 +39,10 @@ export default function LoginPage() {
       await set(ref(db, `users/${credential.user.uid}/profile`), {
         name: signup.name,
         avatarUrl: '',
+        zipcode: signup.zipcode.trim(),
         sports: [],
         socialTags: [],
+        skillLevels: [],
       });
       navigate('/profile');
     } catch (err) {

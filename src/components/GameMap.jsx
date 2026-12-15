@@ -2,19 +2,9 @@ import { useEffect, useState } from 'react';
 import { Map, Marker, Popup, setWorkerUrl } from 'maplibre-gl';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 import 'maplibre-gl/dist/maplibre-gl.css';
+import { getSportEmoji } from '../data/sports.js';
 
 setWorkerUrl(workerUrl);
-const SPORT_EMOJIS = {
-  baseball: '⚾',
-  basketball: '🏀',
-  football: '🏈',
-  volleyball: '🏐',
-  soccer: '⚽',
-  tennis: '🎾',
-  frisbee: '🥏',
-  pingpong: '🏓',
-  pickleball: '🌕',
-};
 export default function GameMap({ games }) {
   const [map, setMap] = useState(null);
   useEffect(() => {
@@ -40,7 +30,7 @@ export default function GameMap({ games }) {
       const pin = document.createElement('button');
       pin.type = 'button';
       pin.className = 'game-map-pin';
-      pin.textContent = SPORT_EMOJIS[sport.toLowerCase()] || '📍';
+      pin.textContent = getSportEmoji(sport);
       pin.setAttribute('aria-label', `${title} at ${location}`);
       const popupContent = document.createElement('div');
       popupContent.className = 'game-map-popup';

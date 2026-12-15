@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import './ProfilePage.css';
+import { SPORTS } from '../data/sports.js';
 
 const DEFAULT_AVATAR = '/img/Profile_Placeholder.png';
 const AVATAR_OPTIONS = [
@@ -12,7 +13,6 @@ const AVATAR_OPTIONS = [
   { id: 'avatar-robot-5', label: 'Robot 5', value: '/img/avatars/bottts-1796889059915.png' },
   { id: 'avatar-robot-6', label: 'Robot 6', value: '/img/avatars/bottts-1796889063292.png' },
 ];
-const SPORTS = ['Baseball', 'Basketball', 'Football', 'Volleyball', 'Soccer', 'Tennis', 'Frisbee', 'Ping-pong', 'Pickleball'];
 const SOCIAL_TAGS = ['Outgoing', 'Athletic', 'Easygoing', 'Competitive', 'Team Player'];
 const SKILL_LEVELS = ['Beginner', 'Intermediate', 'Advanced'];
 

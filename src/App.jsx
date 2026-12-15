@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router';
+import { BrowserRouter, Routes, Route, Link } from 'react-router';
 import { onAuthStateChanged, updateProfile } from 'firebase/auth';
 import { ref, onValue, set, get, update, remove, query, orderByChild, equalTo } from 'firebase/database';
 import { auth, db } from './firebase.js';
@@ -15,11 +15,11 @@ import QueuePage from './pages/QueuePage.jsx';
 import PeoplePage from './pages/PeoplePage.jsx';
 import PlayerProfilePage from './pages/PlayerProfilePage.jsx';
 import RequireLogin from './components/RequireLogin.jsx';
-// import { getDatabase, ref, set as firebaseSet } from 'firebase/database';
 
 const EMPTY_PROFILE = {
   name: '',
   avatarUrl: '',
+  zipcode: '',
   sports: [],
   socialTags: [],
   skillLevels: [],
@@ -68,8 +68,6 @@ export default function App() {
   const [authLoading, setAuthLoading] = useState(true);
   const [profile, setProfile] = useState(EMPTY_PROFILE);
 
-  // const [joinRequests, setJoinRequests] = useState([]);
-
   const [games, setGames] = useState([]);
   const [gamesLoaded, setGamesLoaded] = useState(false);
   const [bookmarkedIds, setBookmarkedIds] = useState([]);
@@ -84,7 +82,6 @@ export default function App() {
 
   useEffect(() => {
     if (!user) {
-      setProfile(EMPTY_PROFILE);
       return;
     }
 
@@ -104,7 +101,10 @@ export default function App() {
       });
     });
 
-    return unsubscribe;
+    return () => {
+      unsubscribe();
+      setProfile(EMPTY_PROFILE);
+    };
   }, [user]);
 
   useEffect(() => {
@@ -193,9 +193,6 @@ export default function App() {
     return remove(ref(db, `games/${gameId}/requests/${requestId}`));
   }
 
-  if (authLoading || !gamesLoaded) {
-    return <p>Loading...</p>;
-  }
   function promoteWaitlistPlayer(gameId, requestId) {
     const listTypeRef = ref(db, `games/${gameId}/requests/${requestId}/listType`);
     return set(listTypeRef, 'queue');
@@ -216,6 +213,10 @@ export default function App() {
   let bookmarkStatus;
   if (user) {
     bookmarkStatus = toggleBookmark;
+  }
+
+  if (authLoading || !gamesLoaded) {
+    return <p>Loading...</p>;
   }
 
   return (
@@ -244,6 +245,7 @@ export default function App() {
               <MyGamePage
                 games={games}
                 profile={profile}
+                user={user}
                 bookmarkedIds={bookmarkedIds}
                 onToggleBookmark={bookmarkStatus}
               />
@@ -313,6 +315,17 @@ export default function App() {
         <Route
           path="/queue/:gameId/players/:requestId"
           element={<PlayerProfilePage games={games} />}
+        />
+        <Route
+          path="*"
+          element={
+            <main>
+              <section className="login-prompt">
+                <h1>404 Page not found</h1>
+                <Link to="/">Back to Games List</Link>
+              </section>
+            </main>
+          }
         />
       </Routes>
       <Footer />

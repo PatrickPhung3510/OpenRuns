@@ -3,12 +3,14 @@ import { useNavigate, Link } from 'react-router';
 import { ref, push } from 'firebase/database';
 import { db } from '../firebase.js';
 import './CreateGamePage.css';
-  const CITIES = [
-  { name: 'Seattle, WA'},
-  { name: 'Bellevue, WA'},
-  { name: 'Sammamish, WA'},
-  { name: 'Kirkland, WA'},
-  { name: 'Issaquah, WA'},
+import { SPORTS } from '../data/sports.js';
+
+const CITIES = [
+  { name: 'Seattle, WA' },
+  { name: 'Bellevue, WA' },
+  { name: 'Sammamish, WA' },
+  { name: 'Kirkland, WA' },
+  { name: 'Issaquah, WA' },
 ];
 
 async function searchNominatim(query) {
@@ -106,14 +108,14 @@ export default function CreateGamePage({ user }) {
         .then((newGameRef) => {
           navigate(`/queue/${newGameRef.key}`);
         })
-        .catch((error) => {
-          console.error(error);
+        .catch((err) => {
+          console.error(err);
           setError('Could not publish the game. Please try again.');
           setSubmitting(false);
         });
     })
-    .catch((error) => {
-      console.error(error);
+    .catch((err) => {
+      console.error(err);
       setError('Could not look up the location. Please try again.');
       setSubmitting(false);
     });
@@ -132,6 +134,10 @@ export default function CreateGamePage({ user }) {
       </main>
     );
   }
+
+  const sportOptions = SPORTS.map((sport) => {
+    return <option key={sport} value={sport}>{sport}</option>;
+  });
 
   const cityOptions = CITIES.map((city) => {
     return <option key={city.name} value={city.name}>{city.name}</option>;
@@ -152,12 +158,7 @@ export default function CreateGamePage({ user }) {
               required
             >
               <option value="" disabled>Select a sport</option>
-              <option value="Baseball">Baseball</option>
-              <option value="Basketball">Basketball</option>
-              <option value="Volleyball">Volleyball</option>
-              <option value="Soccer">Soccer</option>
-              <option value="Tennis">Tennis</option>
-              <option value="Pickleball">Pickleball</option>
+              {sportOptions}
             </select>
 
             <label htmlFor="skill-level">Skill Level</label>

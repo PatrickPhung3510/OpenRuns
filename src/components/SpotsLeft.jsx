@@ -1,17 +1,14 @@
 export default function SpotsLeft({ players, maxPlayers }) {
-    const spotsOpen = maxPlayers - players;
+  const spotsOpen = Math.max(maxPlayers - players, 0);
 
-    if (spotsOpen > 0) {
-        return (
-            <p className="spots-left">
-                Spots: {spotsOpen} of {maxPlayers} remaining | Spots are open!
-            </p>
-        );
-    }
+  let message = 'Game is full.';
+  if (spotsOpen > 0) {
+    message = 'Spots are open!';
+  }
 
-    return (
-        <p className="spots-left">
-            Spots: {spotsOpen} of {maxPlayers} remaining | Game is full.
-        </p>
-    );
+  return (
+    <p className="spots-left">
+      Spots: {spotsOpen} of {maxPlayers} remaining | {message}
+    </p>
+  );
 }
