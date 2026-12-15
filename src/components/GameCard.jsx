@@ -3,8 +3,26 @@ import { Link } from 'react-router';
 import SpotsLeft from './SpotsLeft.jsx';
 import ProfileMatch from './ProfileMatch.jsx';
 
-export default function GameCard({ game, profile }) {
+export default function GameCard({ game, profile, isBookmarked, onToggleBookmark }) {
   const statusLabel = game.status.charAt(0).toUpperCase() + game.status.slice(1);
+
+  function handleBookmarkClick() {
+    onToggleBookmark(game.id);
+  }
+
+  let bookmarkStatus = 'Bookmark';
+  if (isBookmarked) {
+    bookmarkStatus = 'Bookmarked';
+  }
+
+  let bookmarkButton;
+  if (onToggleBookmark) {
+    bookmarkButton = (
+      <button type="button" className="bookmark-button" aria-pressed={isBookmarked} onClick={handleBookmarkClick}>
+        {bookmarkStatus}
+      </button>
+    );
+  }
 
   return (
     <article className="game-card">
@@ -23,8 +41,12 @@ export default function GameCard({ game, profile }) {
         mySports={profile.sports}
         mySkillLevels={profile.skillLevels}
       />
-      <Link className="game-card-details" to={`/queue/${game.id}`}>
-      Details</Link>
+      <div className="game-card-actions">
+        <Link className="game-card-details" to={`/queue/${game.id}`}>
+        Details
+        </Link>
+        {bookmarkButton}
+      </div>
     </article>
   );
 }

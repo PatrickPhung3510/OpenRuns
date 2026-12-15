@@ -11,7 +11,7 @@ const HOW_IT_WORKS = [
   {title: 'Show Up and Play!', description: 'Meet new players and get active in your local community!'},
 ];
 
-export default function HomePage({ games, profile }){
+export default function HomePage({ games, profile, bookmarkedIds, onToggleBookmark }){
     const [searchDraft, setSearchDraft] = useState({sports: [], zip: '', date: '', });
     const [filters, setFilters] = useState({sports: [], zip: '', date: '',});
     const sportOptions = [];
@@ -58,7 +58,17 @@ export default function HomePage({ games, profile }){
         {' '}{sport}
       </label>
       );});
-    const gameCards = displayedGames.map((game) => {return <GameCard key={game.id} game={game} profile={profile} />;});
+    const gameCards = displayedGames.map((game) => {
+      return (
+        <GameCard
+          key={game.id}
+          game={game}
+          profile={profile}
+          isBookmarked={bookmarkedIds.includes(game.id)}
+          onToggleBookmark={onToggleBookmark}
+        />
+      );
+    });
     return (
     <main>
       <section className="homepage-intro">

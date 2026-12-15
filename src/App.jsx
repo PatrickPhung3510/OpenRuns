@@ -72,6 +72,7 @@ export default function App() {
 
   const [games, setGames] = useState([]);
   const [gamesLoaded, setGamesLoaded] = useState(false);
+  const [bookmarkedIds, setBookmarkedIds] = useState([]);
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
@@ -128,6 +129,20 @@ export default function App() {
     return unsubscribe;
   }, []);
 
+  useEffect(() => {
+    if (!user) {
+      return;
+    }
+    const bookmarksRef = ref(db, `users/${user.uid}/bookmarks`);
+    const unsubscribe = onValue(bookmarksRef, (snapshot) => {
+      setBookmarkedIds(Object.keys(snapshot.val() || {}));
+    });
+    return () => {
+      unsubscribe();
+      setBookmarkedIds([]);
+    };
+  }, [user]);
+
   function saveProfile(newProfile) {
     setProfile(newProfile);
     if (user) {
@@ -171,11 +186,39 @@ export default function App() {
     const listTypeRef = ref(db, `games/${gameId}/requests/${requestId}/listType`);
     return set(listTypeRef, 'queue');
   }
+
+  function toggleBookmark(gameId) {
+    if (!user) {
+      return;
+    }
+    const bookmarkRef = ref(db, `users/${user.uid}/bookmarks/${gameId}`);
+    if (bookmarkedIds.includes(gameId)) {
+      remove(bookmarkRef);
+    } else {
+      set(bookmarkRef, true);
+    }
+  }
+
+  let bookmarkStatus;
+  if (user) {
+    bookmarkStatus = toggleBookmark;
+  }
+
   return (
     <BrowserRouter>
       <Navbar isLoggedIn={Boolean(user)} />
       <Routes>
-        <Route path="/" element={<HomePage games={games} profile={profile} />} />
+        <Route
+          path="/"
+          element={
+            <HomePage
+              games={games}
+              profile={profile}
+              bookmarkedIds={bookmarkedIds}
+              onToggleBookmark={bookmarkStatus}
+            />
+          }
+        />
         <Route
           path="/my-games"
           element={
@@ -184,7 +227,12 @@ export default function App() {
               title="Log in to see your games"
               message="You need an account to see your games."
             >
-              <MyGamePage games={games} profile={profile} />
+              <MyGamePage
+                games={games}
+                profile={profile}
+                bookmarkedIds={bookmarkedIds}
+                onToggleBookmark={bookmarkStatus}
+              />
             </RequireLogin>
           }
         />
