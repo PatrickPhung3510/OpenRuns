@@ -125,6 +125,38 @@ footer p { margin: 0.25rem 0; }
 
 .game-card-details:hover { background-color: var(--accent-hover); }
 
+.game-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: auto;
+}
+
+.game-card-actions .game-card-details {
+  margin-top: 0;
+}
+
+.bookmark-button {
+  border: 1px solid var(--border-strong);
+  background: none;
+  color: var(--text-muted);
+  font: inherit;
+  font-weight: 600;
+  padding: 0.7rem 1.1rem;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.bookmark-button:hover {
+  color: var(--heading);
+  border-color: var(--accent);
+}
+
+.bookmark-button[aria-pressed='true'] {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
 .status-tag {
   top: 1rem;
   right: 1rem;
