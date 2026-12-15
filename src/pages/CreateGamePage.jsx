@@ -10,26 +10,46 @@ import './CreateGamePage.css';
   { name: 'Kirkland, WA'},
   { name: 'Issaquah, WA'},
 ];
-function findCoordinates(location, zipcode) {
-  const address = encodeURIComponent(`${location}, ${zipcode}`);
-  const url = `https://nominatim.openstreetmap.org/search?q=${address}&countrycodes=us&format=jsonv2&limit=1`;
-  return fetch(url)
-    .then((response) => {
-      if (!response.ok) {
-        throw new Error('Could not look up the location.');
-      }
-      return response.json();
-    })
-    .then((results) => {
-      if (results.length === 0) {
-        return null;
-      }
-      return {
-        latitude: Number(results[0].lat),
-        longitude: Number(results[0].lon),
-      };
-    });
+
+async function searchNominatim(query) {
+  const params = new URLSearchParams({
+    q: query,
+    countrycodes: 'us',
+    format: 'jsonv2',
+    limit: '1',
+  });
+  const response = await fetch(`https://nominatim.openstreetmap.org/search?${params}`);
+  if (!response.ok) {
+    throw new Error('Could not look up the location.');
+  }
+  const results = await response.json();
+  if (results.length === 0) {
+    return null;
+  }
+  return {
+    latitude: Number(results[0].lat),
+    longitude: Number(results[0].lon),
+  };
 }
+
+async function findCoordinates(place, city, zipcode) {
+  const shortName = place.replace(/\s+park$/i, '');
+  const attempts = [
+    `${place}, ${city}`,
+    `${shortName}, ${city}`,
+    `${place}, ${zipcode}`,
+    zipcode,
+  ];
+
+  for (const query of attempts) {
+    const coordinates = await searchNominatim(query);
+    if (coordinates) {
+      return coordinates;
+    }
+  }
+  return null;
+}
+
 export default function CreateGamePage({ user }) {
   const navigate = useNavigate();
   const [error, setError] = useState('');
@@ -71,9 +91,9 @@ export default function CreateGamePage({ user }) {
       hostName: user.displayName || 'Host',
       createdAt: Date.now(),
     };
-    findCoordinates(newGame.location, newGame.zipcode).then((coordinates) => {
+    findCoordinates(form.location.trim(), form.city, form.zipcode.trim()).then((coordinates) => {
       if (!coordinates) {
-        setError('Location not found. Check the ZIP code or enter a street address.');
+        setError('Could not find that ZIP code. Please check it and try again.');
         setSubmitting(false);
         return;
       }
