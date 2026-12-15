@@ -207,3 +207,29 @@
   .game-search > form button { margin-top: 0; min-width: 160px; height: 50px; }
   .game-map-canvas { height: 30rem; }
 }
+.filter-results-header {
+  display: flex;
+  align-items: baseline;
+  margin-bottom: 1rem;
+}
+.filter-results-header > h2 {
+  margin-bottom: 0;
+}
+.filter-results-header .filter-results-count {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  padding: 0 0.5rem;
+}
+.clear-filters {
+  margin-left: auto;
+  border: 1px solid var(--border);
+  background: none;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.8rem;
+  border-radius: 100px;
+  padding: 0.1rem 0.5rem;
+}
+.clear-filters:disabled {
+  opacity: 0.5;
+}
