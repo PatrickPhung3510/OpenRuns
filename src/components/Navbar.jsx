@@ -17,7 +17,7 @@ export default function Navbar({ isLoggedIn }) {
         <Link to="/" className="homepage">
           Pickup Sports Finder<span>.</span>
         </Link>
-        <ul className="navLinks">
+        <ul className="navLinks navLinks-games">
           <li>
             <NavLink to="/" end>Find Games</NavLink>
           </li>
@@ -27,13 +27,15 @@ export default function Navbar({ isLoggedIn }) {
           <li>
             <NavLink to="/create-game">Create a Game</NavLink>
           </li>
-          <li>
+        </ul>
+        <ul className="navLinks navLinks-login">
+          <li className="nav-login">
             {isLoggedIn
               ? <NavLink to="/profile">My Profile</NavLink>
               : <NavLink to="/login" className="nav-cta">Log In / Sign Up</NavLink>}
           </li>
           {isLoggedIn && (
-            <li>
+            <li className="nav-logout">
               <button type="button" className="logout-button" onClick={handleLogout}>
                 Log Out
               </button>
