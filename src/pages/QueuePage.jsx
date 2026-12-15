@@ -121,7 +121,7 @@ export default function QueuePage({ games, user, onRequestJoin, onRemoveRequest 
       const message = isAccepted ? `You're in the ${listLabel.toLowerCase()}!`
         : `${listLabel} request sent. Waiting for the host to review.`;
       let leaveButtonText = 'Cancel Request';
-      if (isAccepted) {l
+      if (isAccepted) {
         leaveButtonText = 'Leave Game';
         if (currentRequest.listType === 'waitlist') {
           leaveButtonText = 'Leave Waitlist';
