@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router';
-import { onAuthStateChanged } from 'firebase/auth';
-import { ref, onValue, set, remove } from 'firebase/database';
+import { onAuthStateChanged, updateProfile } from 'firebase/auth';
+import { ref, onValue, set, get, update, remove, query, orderByChild, equalTo } from 'firebase/database';
 import { auth, db } from './firebase.js';
 import Navbar from './components/Navbar.jsx';
 import Footer from './components/Footer.jsx';
@@ -143,10 +143,24 @@ export default function App() {
     };
   }, [user]);
 
-  function saveProfile(newProfile) {
+  async function saveProfile(newProfile) {
     setProfile(newProfile);
-    if (user) {
-      set(ref(db, `users/${user.uid}/profile`), newProfile);
+    if (!user) {
+      return;
+    }
+
+    await set(ref(db, `users/${user.uid}/profile`), newProfile);
+    await updateProfile(auth.currentUser, { displayName: newProfile.name });
+
+    const hostedGames = await get(
+      query(ref(db, 'games'), orderByChild('hostId'), equalTo(user.uid))
+    );
+    const updates = {};
+    hostedGames.forEach((game) => {
+      updates[`games/${game.key}/hostName`] = newProfile.name;
+    });
+    if (Object.keys(updates).length > 0) {
+      await update(ref(db), updates);
     }
   }
 
