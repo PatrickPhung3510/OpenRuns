@@ -5,7 +5,7 @@ import { ref, onValue, set, get, update, remove, query, orderByChild, equalTo } 
 import { auth, db } from './firebase.js';
 import Navbar from './components/Navbar.jsx';
 import Footer from './components/Footer.jsx';
-import HomePage from './pages/homepage.jsx';
+import HomePage from './pages/HomePage.jsx';
 import LoginPage from './pages/LoginPage.jsx';
 import CreateGamePage from './pages/CreateGamePage.jsx';
 import MyGamePage from './pages/MyGamePage.jsx';

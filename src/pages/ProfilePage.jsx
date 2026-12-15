@@ -16,7 +16,7 @@ function ProfileTags({ title, tags, emptyMessage }) {
   );
 }
 export default function ProfilePage({ profile = {}, readOnly = false }) {
-  const { name, avatarUrl, sports = [], socialTags = [] } = profile;
+  const { name, avatarUrl, sports = [], skillLevels = [], socialTags = [] } = profile;
   return (
     <main>
       <header className='profile-header'>
@@ -37,6 +37,7 @@ export default function ProfilePage({ profile = {}, readOnly = false }) {
       </section>
       <div className="profile-preferences">
         <ProfileTags title="My Sports" tags={sports} emptyMessage="No sports added yet." />
+        <ProfileTags title="My Skill Level" tags={skillLevels} emptyMessage="No skill level added yet." />
         <ProfileTags title="Social Tags" tags={socialTags} emptyMessage="No social tag added yet." />
       </div>
     </main>
