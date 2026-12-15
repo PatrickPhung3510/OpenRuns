@@ -14,6 +14,14 @@ export default function Footer() {
         </cite>{' '}
         from The Noun Project.
       </p>
+      <p>
+        Profile avatars use{' '}
+        <cite>
+          <a href="https://www.dicebear.com/styles/bottts/">Bottts</a>
+        </cite>{' '}
+        by Pablo Stanley, generated with{' '}
+        <a href="https://www.dicebear.com/">DiceBear</a>.
+      </p>
     </footer>
   );
 }
