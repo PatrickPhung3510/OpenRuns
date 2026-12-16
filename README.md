@@ -1,16 +1,36 @@
-# React + Vite
+# Openruns: Pickup Sports Finder
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A web app for finding, hosting, and joining local pickup sports games. Built with a 4-person team for INFO 340 (Client-Side Development) at the University of Washington.
 
-Currently, two official plugins are available:
+**Live site:** https://pickup-sports-finder.web.app
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
+- Browse games on an interactive map and filter by sport
+- Sign up, log in, and stay logged in across refreshes
+- Create and edit a profile with sports, skill levels, and social tags
+- Host a game by entering a park and ZIP code, which is placed on the map
+- Request to join a game, and host approval of join requests
+- A match message comparing each game to your profile
 
-## React Compiler
+## Tech stack
+React, Vite, React Router, Firebase (Authentication, Realtime Database, Hosting), MapLibre GL
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## My contributions
+- Set up the React and Vite project, routing, and shared layout (navbar and footer)
+- Firebase Authentication: sign-up, login, logout, and persistent sessions
+- Profile persistence: reading and writing user profiles in Realtime Database
+- Route protection for profile, my games, and create game pages
+- Converted the static HTML pages into reusable, data-driven components, and organized the CSS by page
 
-## Expanding the Oxlint configuration
+## Team
+Mateo Villalobos, Patrick Phung, Randy Xia, Simon Di. Teammates built the map, the join-request flow, and the game storage and location lookup.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Running locally
+```bash
+npm install
+npm run dev
+```
+Add your own Firebase config in `src/firebase.js`.
+
+## Credits
+Grid paper texture from Magnific. Favicon from The Noun Project. Blank profile picture from Pixabay.
