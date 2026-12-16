@@ -4,6 +4,10 @@ A web app for finding, hosting, and joining local pickup sports games. Built wit
 
 **Live site:** https://pickup-sports-finder.web.app
 
+![Home page screenshot](screenshot/home.png)
+![Edit profile page screenshot](screenshot/profile.png)
+![Join a game screenshot](screenshot/joinGame.png)
+
 ## Features
 - Browse games on an interactive map and filter by sport
 - Sign up, log in, and stay logged in across refreshes
