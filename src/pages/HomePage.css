@@ -245,3 +245,37 @@
   color: var(--text-muted);
   cursor: pointer;
 }
+
+.faq {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+.faq-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.faq-item {
+  border-bottom: 1px solid var(--border);
+}
+.faq-question {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: 1rem 0;
+  background: none;
+  border: none;
+  color: var(--heading);
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+.faq-icon {
+  color: var(--accent);
+}
+.faq-answer {
+  color: var(--text-muted);
+  margin: 0 0 1rem;
+}

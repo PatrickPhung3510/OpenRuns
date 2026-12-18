@@ -4,6 +4,8 @@ import GameCard from '../components/GameCard.jsx';
 import HowItWorks from '../components/HowItWorks.jsx';
 import { Link } from 'react-router';
 import GameMap from '../components/GameMap.jsx';
+import FaqItem from '../components/FaqItem.jsx';
+import { FAQS } from '../data/faq.js';
 
 const HOW_IT_WORKS = [
   {title: 'Find a Game', description: 'Search by sport, location, and date to see pickup games near you.'},
@@ -73,6 +75,11 @@ export default function HomePage({ games, profile, bookmarkedIds, onToggleBookma
           isBookmarked={bookmarkedIds.includes(game.id)}
           onToggleBookmark={onToggleBookmark}
         />
+      );
+    });
+    const faqItems = FAQS.map((faq) => {
+      return (
+        <FaqItem key={faq.id} question={faq.question} answer={faq.answer} />
       );
     });
     return (
@@ -163,6 +170,12 @@ export default function HomePage({ games, profile, bookmarkedIds, onToggleBookma
           </div>
         </section>
       </div>
+      <section className="faq">
+        <h2>Frequently Asked Questions</h2>
+        <ul className="faq-list">
+          {faqItems}
+        </ul>
+      </section>
     </main>
     );
 }
