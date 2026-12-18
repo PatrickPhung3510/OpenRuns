@@ -13,7 +13,7 @@ const HOW_IT_WORKS = [
   {title: 'Show Up and Play!', description: 'Meet new players and get active in your local community!'},
 ];
 
-export default function HomePage({ games, profile, bookmarkedIds, onToggleBookmark }){
+export default function HomePage({ games, profile, user, bookmarkedIds, onToggleBookmark }){
     const [searchDraft, setSearchDraft] = useState({sports: [], zip: '', date: '', });
     const [filters, setFilters] = useState({sports: [], zip: '', date: '',});
     const [showBookmarkOnly, setShowBookmarkOnly] = useState(false);
@@ -79,7 +79,7 @@ export default function HomePage({ games, profile, bookmarkedIds, onToggleBookma
     });
     const faqItems = FAQS.map((faq) => {
       return (
-        <FaqItem key={faq.id} question={faq.question} answer={faq.answer} />
+        <FaqItem key={faq.id} id={faq.id} question={faq.question} answer={faq.answer} user={user} />
       );
     });
     return (

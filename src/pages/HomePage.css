@@ -279,3 +279,22 @@
   color: var(--text-muted);
   margin: 0 0 1rem;
 }
+
+.faq-helpful {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+}
+.faq-helpful-button {
+  padding: 0.3rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: none;
+  color: var(--text);
+  cursor: pointer;
+}
+.faq-helpful-button[aria-pressed="true"] {
+  background-color: var(--accent);
+  color: var(--on-accent);
+}
