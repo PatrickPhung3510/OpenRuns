@@ -158,6 +158,7 @@
   max-height: 560px;
   overflow-y: auto;
   padding-right: 0.25rem;
+  margin-top: 0.5rem;
 }
 .game-list .game-card { margin-bottom: 0; }
 .game-list > p { color: var(--text-muted); }
@@ -207,10 +208,11 @@
   .game-search > form button { margin-top: 0; min-width: 160px; height: 50px; }
   .game-map-canvas { height: 30rem; }
 }
-.filter-results-header {
+.filter-results-header .filter-results-count {
   display: flex;
-  align-items: baseline;
-  margin-bottom: 1rem;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
 }
 .filter-results-header > h2 {
   margin-bottom: 0;
@@ -232,4 +234,14 @@
 }
 .clear-filters:disabled {
   opacity: 0.5;
+}
+
+.bookmark-filter-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-left: auto;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  cursor: pointer;
 }
