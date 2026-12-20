@@ -2,7 +2,7 @@
 
 A web app for finding, hosting, and joining local pickup sports games. Built with a 4-person team for INFO 340 (Client-Side Development) at the University of Washington.
 
-**Live site:** https://pickup-sports-finder.web.app
+**Live site:** https://pickup-sports-finder.web.app/
 
 ![Home page screenshot](screenshot/home.png)
 ![Edit profile page screenshot](screenshot/profile.png)
