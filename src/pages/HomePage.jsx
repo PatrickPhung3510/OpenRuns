@@ -4,6 +4,8 @@ import GameCard from '../components/GameCard.jsx';
 import HowItWorks from '../components/HowItWorks.jsx';
 import { Link } from 'react-router';
 import GameMap from '../components/GameMap.jsx';
+import FaqItem from '../components/FaqItem.jsx';
+import { FAQS } from '../data/faq.js';
 
 const HOW_IT_WORKS = [
   {title: 'Find a Game', description: 'Search by sport, location, and date to see pickup games near you.'},
@@ -11,9 +13,10 @@ const HOW_IT_WORKS = [
   {title: 'Show Up and Play!', description: 'Meet new players and get active in your local community!'},
 ];
 
-export default function HomePage({ games, profile, bookmarkedIds, onToggleBookmark }){
+export default function HomePage({ games, profile, user, bookmarkedIds, onToggleBookmark }){
     const [searchDraft, setSearchDraft] = useState({sports: [], zip: '', date: '', });
     const [filters, setFilters] = useState({sports: [], zip: '', date: '',});
+    const [showBookmarkOnly, setShowBookmarkOnly] = useState(false);
     const sportOptions = [];
     for (const game of games) {
       if (!sportOptions.includes(game.sport)) {
@@ -39,14 +42,19 @@ export default function HomePage({ games, profile, bookmarkedIds, onToggleBookma
       const empty = { sports: [], zip: '', date: '' };
       setSearchDraft(empty);
       setFilters(empty);
+      setShowBookmarkOnly(false);
     }
-    const hasFilters = filters.sports.length > 0 || filters.zip !== '' || filters.date !== '';
+    function handleBookmarkChanged(event) {
+      setShowBookmarkOnly(event.target.checked);
+    }
+    const hasFilters = filters.sports.length > 0 || filters.zip !== '' || filters.date !== '' || showBookmarkOnly;
     const displayedGames = games.filter((game) => {
         const isAvailable = game.status !== 'closed';
         const matchesSport = filters.sports.length === 0 || filters.sports.includes(game.sport);
         const matchesZip = filters.zip === '' || game.zipcode === filters.zip;
         const matchesDate = filters.date === '' || game.dateKey === filters.date;
-        return isAvailable && matchesSport && matchesZip && matchesDate;
+        const matchesBookmarked = !showBookmarkOnly || bookmarkedIds.includes(game.id);
+        return isAvailable && matchesSport && matchesZip && matchesDate && matchesBookmarked;
     });
     const stepItems = HOW_IT_WORKS.map((step, index) => {
            return (<HowItWorks key={step.title} number={index + 1} title={step.title} description={step.description} />
@@ -67,6 +75,11 @@ export default function HomePage({ games, profile, bookmarkedIds, onToggleBookma
           isBookmarked={bookmarkedIds.includes(game.id)}
           onToggleBookmark={onToggleBookmark}
         />
+      );
+    });
+    const faqItems = FAQS.map((faq) => {
+      return (
+        <FaqItem key={faq.id} id={faq.id} question={faq.question} answer={faq.answer} user={user} />
       );
     });
     return (
@@ -139,16 +152,30 @@ export default function HomePage({ games, profile, bookmarkedIds, onToggleBookma
             <output className="filter-results-count" htmlFor="search-zip search-date">
               <strong>{displayedGames.length} of {games.length}</strong>
             </output>
+            <label className="bookmark-filter-label">
+              <input
+                type="checkbox"
+                checked={showBookmarkOnly}
+                onChange={handleBookmarkChanged}
+              />
+              Bookmarked only
+            </label>
             <button type="button" className="clear-filters" onClick={handleClearFilters} disabled={!hasFilters}>
               Clear filters
             </button>
           </header>
           <div className="game-list">
-            {displayedGames.length === 0 && <p>No games match your search.</p>}
+            {displayedGames.length === 0 && <p>You haven't bookmarked any games.</p>}
             {gameCards}
           </div>
         </section>
       </div>
+      <section className="faq">
+        <h2>Frequently Asked Questions</h2>
+        <ul className="faq-list">
+          {faqItems}
+        </ul>
+      </section>
     </main>
     );
 }
